@@ -39,12 +39,6 @@ journal = "2026, submitted to MNRAS"
 arxiv = "2609.16187"
 
 [[first_author]]
-title = "Ruffled Feathers: Merger-driven galaxy size growth and structural transformation in EAGLE"
-authors = "**Kai Wang†**, Carlton Baugh, Sownak Bose, Shaun Cole, Carlos S. Frenk, Cedric Lacey, Shengdong Lu, Peder Norberg, Isabel Santos-Santos, Francesco Shankar, Tom Theuns, Tao Wang"
-journal = "2026, submitted to MNRAS"
-arxiv = "2608.05835"
-
-[[first_author]]
 title = "Local Group Analogues in a cosmological context - I. Relating the velocity structure to the cosmic web"
 authors = "**Kai Wang†**, Peder Norberg, Azadeh Fattahi, Louis E. Strigari"
 journal = "2026, submitted to MNRAS"
@@ -61,12 +55,6 @@ title = "Dissecting the mass quenching in TNG50: Galaxy size determines the quen
 authors = "Haochen Jiang, Enci Wang†, **Kai Wang†**, Chengyu Ma, Xu Kong†"
 journal = "2025, ApJ 994 220"
 arxiv = "2510.24886"
-
-[[first_author]]
-title = "The origin of the galaxy size-stellar metallicity relation - I: A semi-analytical perspective"
-authors = "**Kai Wang†**"
-journal = "2025, MNRAS 545 1"
-arxiv = "2510.02573"
 
 [[first_author]]
 title = "Testing galaxy formation models with the stellar mass-halo mass relations for star-forming and quiescent galaxies"
@@ -122,13 +110,6 @@ authors = "**Kai Wang†**, H.J. Mo, Cheng Li, Yangyao Chen"
 journal = "2023, MNRAS 520 1774"
 arxiv = "2211.00485"
 blog = "/blog/html/connect_galaxies.html"
-
-[[first_author]]
-title = "Finding proto-clusters to trace galaxy evolution: I. The finder and its performance"
-authors = "**Kai Wang†**, H.J. Mo, Cheng Li, Yangyao Chen"
-journal = "2021, MNRAS 505 3892"
-arxiv = "2104.12223"
-blog = "/blog/html/intro_proto_cluster.html"
 
 [[first_author]]
 title = "Identifying galaxy groups at high redshift from incomplete spectroscopic data: I. The group finder and application to zCOSMOS"
