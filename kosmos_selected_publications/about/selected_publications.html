@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Selected publications - Kai Wang</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script src="/js/sidebar.js"></script>
+    <link rel="shortcut icon" type="image/png" href="/image/favicon.png">
+    <style>
+      /* Colours and fonts use the variables in /css/styles.css, with fallbacks. */
+      body { background: var(--color-bg-deep, #0d1117); }
+      .selpub { max-width: 1240px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 56px) 72px; box-sizing: border-box; color: var(--color-text-main, #d1d5db); font-family: var(--sans-serif-font, Avenir), "Avenir Next", "Helvetica Neue", Arial, sans-serif; font-size: 18px; line-height: 1.55; text-align: left; }
+      .selpub a { color: var(--color-link, #e3a857); text-underline-offset: 4px; }
+      .selpub a:hover { color: var(--color-text-strong, #f3ede3); }
+      .selpub h1, .selpub h2 { color: var(--color-heading, #f3ede3); font-family: var(--serif-font, Merriweather), Georgia, serif; font-weight: 400; }
+      .selpub h1::before, .selpub h2::before { content: none; }
+      .selpub h1 { margin: 0 0 16px; font-size: clamp(36px, 5vw, 60px); line-height: 1.1; }
+      .selpub h2 { margin: 6px 0 10px; font-size: 24px; line-height: 1.35; text-wrap: pretty; }
+      .selpub-intro { margin: 0 0 56px; max-width: 720px; }
+      .selpub-item { display: flex; flex-wrap: wrap; align-items: center; gap: 28px 56px; padding: 52px 0; border-top: 1px solid var(--color-border-soft, #1f2937); }
+      .selpub-link { flex: 1 1 320px; min-width: 0; max-width: 580px; display: block; }
+      .selpub-fig { display: block; width: 100%; height: auto; margin: 0; border-radius: 0; }
+      .selpub-text { flex: 1 1 400px; min-width: 0; }
+      .selpub-text p { margin: 0 0 16px; color: var(--color-text-muted, #9ca3af); }
+      .selpub-text ul { margin: 0; padding-left: 22px; list-style: disc; }
+      .selpub-text li { margin: 0 0 10px; }
+      .selpub-gas { color: #ebc270; }
+      .selpub-shape { color: #eba970; }
+      .selpub-web { color: #70a3eb; }
+      .selpub-bh { color: #70ebe7; }
+      .selpub-more { margin: 0; padding-top: 36px; border-top: 1px solid var(--color-border-soft, #1f2937); }
+    </style>
+  </head>
+  <body>
+    <header class="topnav">
+      <div id="topnav"></div>
+      <script>if (typeof display_topnav === "function") display_topnav();</script>
+    </header>
+
+    <main class="selpub">
+      <h1>Selected publications</h1>
+      <p class="selpub-intro">The sketches illustrate the main result of each paper. The <a href="https://ui.adsabs.harvard.edu/public-libraries/C0WbFLHuTLOYL0ehaNvugQ">full list is on NASA ADS</a>.</p>
+
+      <article class="selpub-item">
+        <a class="selpub-link" href="https://arxiv.org/abs/2608.04784"><img class="selpub-fig" src="/image/selected/01-fundamental-metallicity-relation.png" width="1584" height="1056" alt="Gas metallicity rises with the ratio of stellar to gas mass, then levels off in equilibrium at a height set by the outflow."></a>
+        <div class="selpub-text">
+          <div class="selpub-theme selpub-gas">Baryon cycle</div>
+          <h2>Inflow-driven galaxy evolution I. Revealing the physics of the fundamental metallicity relation</h2>
+          <p>Submitted to MNRAS, 2026, <a href="https://arxiv.org/abs/2608.04784">arXiv:2608.04784</a></p>
+          <ul>
+            <li>A minimal gas-flow model predicts the fundamental metallicity relation, without being fitted to it.</li>
+            <li>The shape of the relation traces galaxies moving from an inflow-driven regime towards equilibrium.</li>
+            <li>Using gas mass in place of star formation rate gives a more fundamental relation, independent of star formation efficiency.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="selpub-item">
+        <a class="selpub-link" href="https://arxiv.org/abs/2610.12394"><img class="selpub-fig" src="/image/selected/02-hierarchy-of-relations.png" width="1584" height="1056" alt="Ring diagram. Halo formation time, star formation efficiency and mass-loading factor at the centre feed three scaling relations in the middle ring. The outer ring shows three relations that each link three quantities."></a>
+        <div class="selpub-text">
+          <div class="selpub-theme selpub-gas">Baryon cycle</div>
+          <h2>Inflow-driven galaxy evolution II. A hierarchy in the scaling relations of star-forming galaxies</h2>
+          <p>Accepted, MNRAS, <a href="https://arxiv.org/abs/2610.12394">arXiv:2610.12394</a></p>
+          <ul>
+            <li>The main sequence, gas-to-stellar mass relation and mass–metallicity relation form a hierarchy, with one more source of scatter at each step.</li>
+            <li>Scatter in the main sequence mostly reflects when the host halo formed.</li>
+            <li>Galaxy size correlates with all three because it traces star formation efficiency.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="selpub-item">
+        <a class="selpub-link" href="https://arxiv.org/abs/2609.16187"><img class="selpub-fig" src="/image/selected/03-compact-galaxies-quench.png" width="1584" height="1056" alt="At the same stellar mass and merger history, an extended galaxy grows a small black hole and keeps forming stars, while a compact galaxy quickly grows a massive black hole and is quenched." loading="lazy"></a>
+        <div class="selpub-text">
+          <div class="selpub-theme selpub-shape">Morphology</div>
+          <h2>Forged in Quenching: morphological transformation across star-forming and quiescent galaxies in EAGLE</h2>
+          <p>Accepted, MNRAS, <a href="https://arxiv.org/abs/2609.16187">arXiv:2609.16187</a></p>
+          <ul>
+            <li>Four channels connect a galaxy’s shape to the end of its star formation.</li>
+            <li>Compact, dispersion-dominated galaxies grow their black holes faster and are more likely to quench, even with the same merger history.</li>
+            <li>Just before quenching, galaxies are already smaller, less disc-dominated and host more massive black holes than star-forming galaxies of the same mass, so progenitor bias is not the main explanation.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="selpub-item">
+        <a class="selpub-link" href="https://arxiv.org/abs/2511.20165"><img class="selpub-fig" src="/image/selected/04-gravitational-potential.png" width="1584" height="1056" alt="Two haloes of equal mass. Gas escapes the shallow well of the less concentrated halo and falls back in the deep well of the more concentrated one." loading="lazy"></a>
+        <div class="selpub-text">
+          <div class="selpub-theme selpub-web">Cosmic web</div>
+          <h2>Gravitational potential drives the concentration dependence of the stellar mass–halo mass relation</h2>
+          <p>MNRAS 546, 2025, <a href="https://arxiv.org/abs/2511.20165">arXiv:2511.20165</a></p>
+          <ul>
+            <li>At fixed halo mass, more concentrated haloes host more massive galaxies in COLIBRE, most clearly at 10¹¹–10¹² solar masses.</li>
+            <li>Earlier formation alone cannot explain this, because stellar age barely tracks stellar mass.</li>
+            <li>Deeper potential wells weaken outflows, so galaxies keep more baryons and metals.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="selpub-item">
+        <a class="selpub-link" href="https://arxiv.org/abs/2408.07743"><img class="selpub-fig" src="/image/selected/05-stellar-to-halo-mass.png" width="1584" height="1056" alt="Star-forming and quiescent galaxies follow separate stellar-to-halo mass relations in observations, but nearly the same one in TNG, Illustris and EAGLE." loading="lazy"></a>
+        <div class="selpub-text">
+          <div class="selpub-theme selpub-bh">Black holes and AGN</div>
+          <h2>Testing galaxy formation models with the stellar mass–halo mass relations for star-forming and quiescent galaxies</h2>
+          <p>ApJ 980, 233, <a href="https://arxiv.org/abs/2408.07743">arXiv:2408.07743</a></p>
+          <ul>
+            <li>Quiescent central galaxies live in more massive haloes than star-forming ones of the same stellar mass.</li>
+            <li>L-GALAXIES reproduces the difference. TNG, Illustris and EAGLE do not.</li>
+            <li>The data favour models where quenching depends only weakly on how the halo assembled.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="selpub-item">
+        <a class="selpub-link" href="https://arxiv.org/abs/2310.00200"><img class="selpub-fig" src="/image/selected/06-halo-concentration.png" width="1584" height="1056" alt="NFW density profiles on logarithmic axes for concentrations of 4 and 20, with R1 at 0.49 and 0.36 of the virial radius, and the equation that gives R1 from the concentration." loading="lazy"></a>
+        <div class="selpub-text">
+          <div class="selpub-theme selpub-web">Cosmic web</div>
+          <h2>An efficient and robust method to estimate halo concentration based on the method of moments</h2>
+          <p>MNRAS 527, 10760, 2024, <a href="https://arxiv.org/abs/2310.00200">arXiv:2310.00200</a></p>
+          <ul>
+            <li>A new estimator, R₁, measures halo concentration from the first moment of the density profile, with no profile fitting.</li>
+            <li>For ideal NFW haloes with only 100 particles, its systematic error is below 0.5%, against about 10% for profile fitting and 30% for the V<sub>max</sub>/V<sub>vir</sub> method.</li>
+            <li>In N-body simulations its error stays within about 8%, while profile fitting underestimates concentration by 20% or more for haloes with about 300 particles or fewer.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="selpub-item">
+        <a class="selpub-link" href="https://arxiv.org/abs/2305.08161"><img class="selpub-fig" src="/image/selected/07-environment-metallicity.png" width="1584" height="1056" alt="Two mass-metallicity relations that cross. In massive haloes, low-mass satellites are richer in metals and massive centrals are poorer." loading="lazy"></a>
+        <div class="selpub-text">
+          <div class="selpub-theme selpub-gas">Baryon cycle</div>
+          <h2>Environmental dependence of the mass–metallicity relation in cosmological hydrodynamical simulations</h2>
+          <p>ApJ 951, 66, 2023, <a href="https://arxiv.org/abs/2305.08161">arXiv:2305.08161</a></p>
+          <ul>
+            <li>At fixed stellar mass, central galaxies in massive haloes are more metal-poor, while satellites in massive haloes are more metal-rich.</li>
+            <li>For centrals, accretion of metal-poor gas drives the trend at high redshift, and AGN feedback drives it at low redshift.</li>
+            <li>For satellites, the causes are suppressed gas accretion and gas stripping. AGN feedback has a negligible effect.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="selpub-item">
+        <a class="selpub-link" href="https://arxiv.org/abs/2304.06886"><img class="selpub-fig" src="/image/selected/08-backsplash-galaxies.png" width="1584" height="1056" alt="Left, star-forming galaxies fall into a massive halo on parabolic orbits and end up outside it as quenched backsplash galaxies. Right, the quenched fraction of low-mass central galaxies rises close to a massive halo, and the rise disappears without backsplash galaxies." loading="lazy"></a>
+        <div class="selpub-text">
+          <div class="selpub-theme selpub-web">Cosmic web</div>
+          <h2>Dissect two-halo galactic conformity effect for central galaxies: the dependence of star formation activities on the large-scale environment</h2>
+          <p>MNRAS 523, 1268, 2023, <a href="https://arxiv.org/abs/2304.06886">arXiv:2304.06886</a></p>
+          <ul>
+            <li>Low-mass central galaxies are more often quenched in dense regions, mainly those close to a more massive halo.</li>
+            <li>IllustrisTNG shows a similar trend, fully explained by backsplash galaxies.</li>
+            <li>Massive centrals in low-density regions form more stars and are more often spirals, which suggests fewer major mergers.</li>
+          </ul>
+        </div>
+      </article>
+
+      <p class="selpub-more"><a href="https://ui.adsabs.harvard.edu/public-libraries/C0WbFLHuTLOYL0ehaNvugQ">See all publications on NASA ADS</a></p>
+    </main>
+  </body>
+</html>
