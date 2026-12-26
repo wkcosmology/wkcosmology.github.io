@@ -10,7 +10,7 @@
 #kwnet .pick button,#kwnet .nt-all{border:1.8px solid var(--amber);border-radius:15px 11px 16px 10px/11px 16px 10px 15px;background:rgba(87,70,35,.35);color:#ffe9bd;padding:2px 13px 3px;cursor:pointer;font-family:var(--hand);font-size:16px;line-height:1.25}
 #kwnet .pick button[aria-pressed=true]{background:var(--amber);color:#1a1508}
 #kwnet button:focus-visible,#kwnet input:focus-visible{outline:2px solid #f3ede3;outline-offset:2px}
-#kwnet .nt-map{width:var(--page);margin:0 auto;position:relative;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#3a4a63 transparent}
+#kwnet .nt-map{width:100%;position:relative;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#3a4a63 transparent}
 #kwnet .nt-map svg{display:block;will-change:transform}
 #kwnet .nt-map text{font-family:var(--hand);fill:#f3ede3;paint-order:stroke;stroke:#0d1117;stroke-width:3px;stroke-linejoin:round}
 #kwnet .nd{opacity:var(--o);cursor:pointer;outline:0;transition:opacity .2s}

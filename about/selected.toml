@@ -34,7 +34,7 @@ point2 = "The shape of the FMR shows that **galaxies evolve from the inflow-driv
 point3 = "The coefficient α in μ = log M_{★} − α log SFR **encodes the star formation law**, namely how star formation efficiency (SFE) varies with stellar mass and redshift."
 point4 = "The FMR is **a projection of the gaseous FMR** through SFR = SFE × M_{gas}."
 point5 = "This turns metallicity scaling relations into a quantitative probe of the baryon cycle across cosmic history."
-point6 = "Many earlier analytic models assume that gas metallicity is already in equilibrium. We found that most star-forming galaxies have not reached equilibrium, especially at low stellar mass and at z ≳ 2, so **the time evolution of metallicity has to be followed explicitly** to explain the FMR."
+point6 = "The gas-regulator model (Lilly et al. 2013) assumes dZ_{g}/dt = 0 and concludes that the FMR arises because galaxies stay close to equilibrium. The same model gives a mass–metallicity relation that rises with both stellar mass and cosmic time, which requires dZ_{g}/dt > 0 as a galaxy grows. **Its derivation is therefore not mathematically self-consistent.** We follow the time evolution of metallicity explicitly and find that most star-forming galaxies have not reached equilibrium, especially at low stellar mass and at z ≳ 2."
 
 [[paper]]
 theme = "Baryon cycle"

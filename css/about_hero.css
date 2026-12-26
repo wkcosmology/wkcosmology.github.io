@@ -13,7 +13,7 @@
 @supports (height: 100svh) { #kwhero { --H: calc(100svh - var(--nav)); } }
 #kwhero * { box-sizing: border-box; }
 #kwhero .kw-view { position: sticky; top: var(--nav); height: var(--H); overflow: hidden; background: #0d1117; }
-#kwhero .kw-soft { position: absolute; inset: 0;
+#kwhero .kw-soft, #kwhero .kw-patch { position: absolute; inset: 0;
     background: linear-gradient(rgba(13,17,23,.5), rgba(13,17,23,.5)), url(/image/about/blur.webp?v=2) center/var(--w) var(--sh) no-repeat, url(/image/about/blur_web.webp) center/var(--w) var(--sh) repeat; }
 #kwhero .kw-sharp { --e: calc((1 - var(--p))*(var(--H) + 130px)); /* the blur rises until it fills the whole view */ position: absolute; inset: 0;
     -webkit-mask-image: linear-gradient(#000 calc(var(--e) - var(--fade)), transparent var(--e)); mask-image: linear-gradient(#000 calc(var(--e) - var(--fade)), transparent var(--e)); }
@@ -29,7 +29,12 @@
 #kwhero .kw-card { --ph: calc(var(--photo)*var(--u)); --s: var(--u);       /* same size all the way: it only moves up */
     position: absolute; left: calc(50% - var(--shift)*var(--w)); top: calc((1 - var(--p))*(var(--H) - var(--sh)*(1 - 2*var(--cy)))/2 + var(--p)*var(--Hc)/2);
     transform: translate(-50%, -50%); display: flex; white-space: nowrap; }
-#kwhero .kw-card::before { content: ""; position: absolute; inset: calc(-.35*var(--s)) calc(-1*var(--cover)*var(--s)) calc(-.35*var(--s)) calc(-.35*var(--s)); background: rgba(13,17,23,.93); border-radius: var(--s); filter: blur(calc(.7*var(--s))); opacity: clamp(0, calc(2.5*(1 - var(--p))), 1); }
+/* the same blurred picture behind the photo block, with soft edges; it moves up with the block. js sets --cw and --ch, the size of the block */
+#kwhero .kw-patch { --f: calc(2.6*var(--u)); --bw: calc(var(--cw, 60vw) + (2.2 + var(--cover))*var(--u)); --bh: calc(var(--ch, 40vh) + 4.4*var(--u)); pointer-events: none;
+    filter: brightness(calc(1 + .95*(1 - var(--p)))) contrast(calc(1 + .15*(1 - var(--p)))); /* lighter while the sharp picture is around it */
+    --at: calc(50vw - var(--shift)*var(--w) - var(--cw, 60vw)/2 - 2.2*var(--u)) calc((1 - var(--p))*(var(--H) - var(--sh)*(1 - 2*var(--cy)))/2 + var(--p)*var(--Hc)/2 - var(--bh)/2);
+    -webkit-mask: linear-gradient(90deg, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent) var(--at)/var(--bw) var(--bh) no-repeat, linear-gradient(transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent) var(--at)/var(--bw) var(--bh) no-repeat; -webkit-mask-composite: source-in;
+    mask: linear-gradient(90deg, transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent) var(--at)/var(--bw) var(--bh) no-repeat, linear-gradient(transparent, #000 var(--f), #000 calc(100% - var(--f)), transparent) var(--at)/var(--bw) var(--bh) no-repeat; mask-composite: intersect; }
 #kwhero .kw-photo { position: relative; flex: none; display: block; width: var(--ph); height: var(--ph); max-width: none; margin: 0; border-radius: 0; object-fit: cover;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 calc(.05*var(--ph)), #000 calc(100% - calc(.05*var(--ph))), transparent), linear-gradient(transparent, #000 calc(.05*var(--ph)), #000 calc(100% - calc(.05*var(--ph))), transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 calc(.05*var(--ph)), #000 calc(100% - calc(.05*var(--ph))), transparent), linear-gradient(transparent, #000 calc(.05*var(--ph)), #000 calc(100% - calc(.05*var(--ph))), transparent); mask-composite: intersect; }
 #kwhero .kw-text { position: relative; height: var(--ph); padding: calc(1*var(--s)) calc(.7*var(--s)) calc(1*var(--s)) calc(1.2*var(--s)); display: flex; flex-direction: column; justify-content: center; }
@@ -59,7 +64,7 @@
     #kwhero .kw-wide { display: none; }
     #kwhero .kw-tall { display: block; }
     #kwhero .kw-tall .kw-pic { background-image: url(/image/about/zoom_phone.webp); }
-    #kwhero .kw-soft { background-image: linear-gradient(rgba(13,17,23,.5), rgba(13,17,23,.5)), url(/image/about/blur_phone.webp), none; }
+    #kwhero .kw-soft, #kwhero .kw-patch { background-image: linear-gradient(rgba(13,17,23,.5), rgba(13,17,23,.5)), url(/image/about/blur_phone.webp), none; }
     #kwhero .kw-text { padding: calc(.4*var(--s)) calc(1*var(--s)) calc(.4*var(--s)) calc(1.2*var(--s)); }
     #kwhero .kw-text p { margin-top: calc(.58*var(--s)); }
     #kwhero .kw-text .kw-role br { display: inline; }

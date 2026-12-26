@@ -93,7 +93,7 @@ function web(svg, W, H) {
     const links = []; // strongest-link tree inside each group, its most frequent author tied to Kai
     groups.forEach((g) => { links.push([kai, g[0], g[0].s]); const inn = new Set([g[0]]); while (inn.size < g.length) { let b = null; inn.forEach((a) => g.forEach((c) => { if (!inn.has(c)) { const w = (a.co.get(c) || 0) + (a.w.get(c) || 0) + (a.led.get(c) || 0) + a.s * .05; if (a.w.get(c) && (!b || w > b[2])) b = [a, c, w]; } })); if (!b) break; inn.add(b[1]); links.push([b[0], b[1], a2(b)]); } });
     function a2(b) { return b[0].led.get(b[1]) || 0; }
-    const asp = Math.min(2.4, Math.max(.8, W / H * .75));
+    const asp = Math.min(2.4, Math.max(.8, W / H * (small ? .75 : .62)));
     // the closest collaborators stand in a ring right around Kai, everyone else stays outside it
     const near = P.filter((p) => !p.orbit), ring = small ? 88 : Math.max(112, Math.min(W * .115, H * .17 * asp)), turn = (a) => Math.atan2(Math.sin(a), Math.cos(a));
     near.sort((a, b) => turn(ang.get(a.g)) - turn(ang.get(b.g)) || b.s - a.s); { const off = near.map((p, i) => turn(ang.get(p.g)) - i / near.length * 6.283), mean = Math.atan2(off.reduce((s, v) => s + Math.sin(v), 0), off.reduce((s, v) => s + Math.cos(v), 0)); near.forEach((p, i) => { const a = mean + i / near.length * 6.283; p.x = p.fx = kai.x + Math.cos(a) * ring; p.y = p.fy = kai.y + Math.sin(a) * ring / asp; }); }
@@ -106,7 +106,7 @@ function web(svg, W, H) {
         }
         links.forEach(([a, b]) => { const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy * asp) || 1, L = a.me ? Math.min(W * .16, 235) : b.big ? 66 : 24, s = (d - L) / d * (a.me ? .02 : .07); fx[a.k] += dx * s; fy[a.k] += dy * s; fx[b.k] -= dx * s; fy[b.k] -= dy * s; });
         P.forEach((p) => { if (!p.big) return; const dx = kai.x - p.x, dy = kai.y - p.y, d = Math.hypot(dx, dy * asp) || 1, R = Math.min(W, 1500) * (.035 + .36 / Math.pow(p.s, .85)), s = (d - R) / d * (.1 + .02 * p.s); fx[p.k] += dx * s; fy[p.k] += dy * s; }); // the more papers, the closer to Kai
-        all.forEach((p, i) => { if (p.me) return; fx[i] += (W / 2 - p.x) * (small ? .012 : .005); fy[i] += (H / 2 - p.y) * .02; const m = 26 * heat + 2, l = Math.hypot(fx[i], fy[i]) || 1, s = Math.min(1, m / l); p.x += fx[i] * s; p.y += fy[i] * s; });
+        all.forEach((p, i) => { if (p.me) return; fx[i] += (W / 2 - p.x) * (small ? .012 : .005); fy[i] += (H / 2 - p.y) * (small ? .02 : .006); const m = 26 * heat + 2, l = Math.hypot(fx[i], fy[i]) || 1, s = Math.min(1, m / l); p.x += fx[i] * s; p.y += fy[i] * s; });
         for (let rep = 0; rep < (t > 380 ? 5 : 1); rep++) for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) {
             const a = all[i], b = all[j], ox = a.hw + b.hw - Math.abs(a.x - b.x), oy = a.y < b.y ? a.dn + b.up - (b.y - a.y) : b.dn + a.up - (a.y - b.y); if (ox <= 0 || oy <= 0) continue;
             const wa = a.me || a.fx ? 0 : b.me || b.fx ? 1 : b.s * b.s / (a.s * a.s + b.s * b.s); // the stronger one stays put
