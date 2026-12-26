@@ -1277,3 +1277,10 @@ ul.paper_list, ol.paper_list, .paper_list {
         line-height: 22px;
     }
 }
+
+/* Stop the page (and the menu bar) bouncing when scrolling past the top or bottom */
+@media (hover: hover) and (pointer: fine) {
+    html {
+        overscroll-behavior-y: none;
+    }
+}

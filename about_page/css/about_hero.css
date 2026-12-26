@@ -2,22 +2,23 @@
    --p: 0 = full picture, 1 = photo block settled at the top.   --q: introduction, 0 = hidden, 1 = shown.
    --y: how far a long introduction has scrolled.   --nav: height of the menu.  js/about_hero.js sets all four. */
 #kwhero {
-    --p: 0; --q: 0; --y: 0px; --nav: 62px; --Hc: 204px;
+    --p: 0; --q: 0; --y: 0px; --nav: 62px; --Hc: calc(var(--photo)*var(--u) + 44px); /* height of the sharp strip at the top */
     --H: calc(100vh - var(--nav));
     --w: min(100vw, calc(var(--H)*16/9));       /* the picture always fits, the web tile fills the rest */
     --sh: calc(var(--w)*9/16);
     --u: max(11px, calc(var(--w)/100));
-    --cy: .546; --strip: .298; --photo: 16.5; --su: 13px; --sph: 156px; --line: 1.25; --edge: 60px; --fade: 120px;
+    --cy: .546; --photo: 16.5; --line: 1.25; --shift: .03; --cover: 3.7; --edge: 60px; --fade: 120px;
     font-family: var(--sans-serif-font);
 }
 @supports (height: 100svh) { #kwhero { --H: calc(100svh - var(--nav)); } }
 #kwhero * { box-sizing: border-box; }
 #kwhero .kw-view { position: sticky; top: var(--nav); height: var(--H); overflow: hidden; background: #0d1117; }
-#kwhero .kw-soft { position: absolute; inset: -3%; background: linear-gradient(rgba(13,17,23,.5), rgba(13,17,23,.5)), url(/image/about/blur.webp) center/cover; }
+#kwhero .kw-soft { position: absolute; inset: 0;
+    background: linear-gradient(rgba(13,17,23,.5), rgba(13,17,23,.5)), url(/image/about/blur.webp?v=2) center/var(--w) var(--sh) no-repeat, url(/image/about/blur_web.webp) center/var(--w) var(--sh) repeat; }
 #kwhero .kw-sharp { --e: calc((1 - var(--p))*(var(--H) + 130px) + var(--p)*(var(--Hc) + var(--edge))); position: absolute; inset: 0;
     -webkit-mask-image: linear-gradient(#000 calc(var(--e) - var(--fade)), transparent var(--e)); mask-image: linear-gradient(#000 calc(var(--e) - var(--fade)), transparent var(--e)); }
 #kwhero .kw-stage { position: absolute; left: 50%; width: var(--w); height: var(--sh); transform: translateX(-50%);
-    top: calc((1 - var(--p))*(var(--H) - var(--sh))/2 + var(--p)*(var(--Hc)/2 - var(--strip)*var(--sh))); }
+    top: calc((var(--H) - var(--sh))/2); /* the picture never moves */ }
 #kwhero .kw-tile { position: absolute; inset: 0 -100vw -100vh; background: #0d1117 url(/image/about/web.webp) 100vw 0/var(--w) var(--sh) repeat; top: calc(-1*var(--sh)); }
 #kwhero .kw-pic { position: absolute; inset: 0; background: url(/image/about/zoom.webp) 0 0/100% 100%; opacity: 0; animation: kw-in .9s ease forwards; }
 @keyframes kw-in { to { opacity: 1; } }
@@ -25,13 +26,13 @@
 #kwhero .kw-spot { position: absolute; border-radius: 50%; transition: background .2s, box-shadow .2s; }
 #kwhero .kw-spot:hover, #kwhero .kw-spot:focus-visible { background: rgba(243,237,227,.07); box-shadow: 0 0 0 2px rgba(243,237,227,.55), 0 0 40px rgba(243,237,227,.18); outline: 0; }
 
-#kwhero .kw-card { --ph: calc((1 - var(--p))*var(--photo)*var(--u) + var(--p)*var(--sph)); --s: calc((1 - var(--p))*var(--u) + var(--p)*var(--su));
-    position: absolute; left: 50%; top: calc((1 - var(--p))*(var(--H) - var(--sh)*(1 - 2*var(--cy)))/2 + var(--p)*var(--Hc)/2);
+#kwhero .kw-card { --ph: calc(var(--photo)*var(--u)); --s: var(--u);       /* same size all the way: it only moves up */
+    position: absolute; left: calc(50% - var(--shift)*var(--w)); top: calc((1 - var(--p))*(var(--H) - var(--sh)*(1 - 2*var(--cy)))/2 + var(--p)*var(--Hc)/2);
     transform: translate(-50%, -50%); display: flex; white-space: nowrap; }
-#kwhero .kw-card::before { content: ""; position: absolute; inset: calc(-.35*var(--s)); background: rgba(13,17,23,.93); border-radius: var(--s); filter: blur(calc(.7*var(--s))); }
+#kwhero .kw-card::before { content: ""; position: absolute; inset: calc(-.35*var(--s)) calc(-1*var(--cover)*var(--s)) calc(-.35*var(--s)) calc(-.35*var(--s)); background: rgba(13,17,23,.93); border-radius: var(--s); filter: blur(calc(.7*var(--s))); }
 #kwhero .kw-photo { position: relative; flex: none; display: block; width: var(--ph); height: var(--ph); max-width: none; margin: 0; border-radius: 0; object-fit: cover;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 calc(.05*var(--ph)), #000 calc(100% - calc(.05*var(--ph))), transparent), linear-gradient(transparent, #000 calc(.05*var(--ph)), #000 calc(100% - calc(.05*var(--ph))), transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 calc(.05*var(--ph)), #000 calc(100% - calc(.05*var(--ph))), transparent), linear-gradient(transparent, #000 calc(.05*var(--ph)), #000 calc(100% - calc(.05*var(--ph))), transparent); mask-composite: intersect; }
-#kwhero .kw-text { position: relative; height: var(--ph); padding: calc(1*var(--s)) calc(1.5*var(--s)) calc(1*var(--s)) calc(1.2*var(--s)); display: flex; flex-direction: column; justify-content: center; }
+#kwhero .kw-text { position: relative; height: var(--ph); padding: calc(1*var(--s)) calc(.7*var(--s)) calc(1*var(--s)) calc(1.2*var(--s)); display: flex; flex-direction: column; justify-content: center; }
 #kwhero .kw-text p, #kwhero .kw-text h1 { flex: none; }
 #kwhero .kw-text p, #kwhero .kw-text h1, #kwhero .kw-text a { margin: 0; padding: 0; border: 0; font-family: inherit; font-size: calc(var(--line)*1.04*var(--s)); line-height: 1.15; color: #f3ede3; text-align: left; }
 #kwhero .kw-text h1 { font-size: calc(2.35*var(--s)); font-weight: 600; color: #fff; }
@@ -39,7 +40,6 @@
 #kwhero .kw-text .kw-role { margin-top: calc(.45*var(--s)); font-size: calc(var(--line)*var(--s)); color: #e3c48f; }
 #kwhero .kw-text .kw-role br { display: none; }
 #kwhero .kw-text a, #kwhero .kw-intro a { color: var(--color-link); }
-#kwhero .kw-text .kw-fun { opacity: calc(1 - 2.4*var(--p)); height: calc((1 - var(--p))*1.2*var(--line)*var(--s)); margin-top: calc((1 - var(--p))*.75*var(--s)); overflow: hidden; }
 
 #kwhero .kw-window { position: absolute; left: 0; right: 0; top: calc(var(--Hc) + 10px); bottom: 0; overflow: hidden; pointer-events: none;
     -webkit-mask-image: linear-gradient(transparent, #000 22px); mask-image: linear-gradient(transparent, #000 22px); }
@@ -55,16 +55,16 @@
 /* phones held upright */
 @media (max-aspect-ratio: 7/10) {
     #kwhero { --w: max(100vw, calc(var(--H)*6.6/11.7)); --sh: calc(var(--w)*11.7/6.6); --u: min(2.35vw, calc(var(--H)/68));
-        --cy: .59; --strip: .15; --photo: 16.5; --Hc: 146px; --su: 10.4px; --sph: 112px; --line: 1.36; --edge: 6px; --fade: 50px; }
+        --cy: .59; --photo: 16.5; --Hc: calc(var(--photo)*var(--u) + 24px); --line: 1.36; --shift: 0; --cover: .35; --edge: 6px; --fade: 50px; }
     #kwhero .kw-wide { display: none; }
     #kwhero .kw-tall { display: block; }
     #kwhero .kw-tall .kw-pic { background-image: url(/image/about/zoom_phone.webp); }
+    #kwhero .kw-soft { background-image: linear-gradient(rgba(13,17,23,.5), rgba(13,17,23,.5)), url(/image/about/blur_phone.webp), none; }
     #kwhero .kw-text { padding: calc(.4*var(--s)) calc(1*var(--s)) calc(.4*var(--s)) calc(1.2*var(--s)); }
     #kwhero .kw-text p { margin-top: calc(.58*var(--s)); }
-    #kwhero .kw-text .kw-fun { margin-top: calc((1 - var(--p))*.58*var(--s)); }
     #kwhero .kw-text .kw-role br { display: inline; }
     #kwhero .kw-hint { left: auto; right: 6px; bottom: 14px; }
 }
 /* phones held sideways */
-@media (max-height: 480px) { #kwhero { --Hc: 112px; --su: 8.5px; --sph: 92px; --edge: 6px; --fade: 40px; } }
+@media (max-height: 480px) { #kwhero { --u: max(9px, calc(var(--w)/100)); --Hc: calc(var(--photo)*var(--u) + 16px); --edge: 6px; --fade: 40px; } }
 @media (prefers-reduced-motion: reduce) { #kwhero .kw-pic { animation: none; opacity: 1; } #kwhero .kw-hint { animation: none; } }
