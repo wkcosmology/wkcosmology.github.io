@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width" />
-        <title>Resource</title>
+        <title>Blog</title>
         <link
             rel="stylesheet"
             href="../css/styles.css"
@@ -15,15 +15,7 @@
         <link rel="shortcut icon" type="image/png" href="/image/favicon.png" />
         <meta content="width=device-width, initial-scale=1" name="viewport" />
 
-        <script
-            charset="utf-8"
-            src="https://cdnjs.cloudflare.com/ajax/libs/showdown/1.9.0/showdown.min.js"
-        ></script>
-        <script
-            charset="utf-8"
-            src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"
-        ></script>
-        <script charset="utf-8" src="/js/generate_blogs_files.js"></script>
+        <link rel="stylesheet" href="/css/blog_tree.css?v=2" type="text/css" />
     </head>
     <body>
         <header class="topnav">
@@ -32,14 +24,14 @@
                 display_topnav();
             </script>
         </header>
-        <div class="page">
-            <div id="blog_year"></div>
-            <div id="blog_category"></div>
-            <div id="blog_tag"></div>
-            <span id="blogs_files"></span>
-            <script charset="utf-8">
-                generate_blogs();
-            </script>
-        </div>
+        <main id="kwblog">
+            <svg class="bt-svg" aria-hidden="true"></svg>
+            <div class="bt-head">
+                <h1>Blog</h1>
+                <div class="bt-topics" role="group" aria-label="Filter by topic"></div>
+            </div>
+            <ol class="bt-list"></ol>
+        </main>
+        <script charset="utf-8" src="/js/blog_tree.js?v=2"></script>
     </body>
 </html>

@@ -5,6 +5,7 @@
     const view = hero.querySelector(".kw-view");
     const pane = hero.querySelector(".kw-window");
     const intro = hero.querySelector(".kw-intro");
+    const sharp = hero.querySelector(".kw-sharp");
     const header = document.querySelector("header.topnav");
     const set = (name, value) => hero.style.setProperty(name, value);
     const unit = (v) => Math.min(1, Math.max(0, v));
@@ -23,7 +24,9 @@
         waiting = false;
         const t = Math.max(0, window.scrollY) / travel;
         const q = unit((t - 0.64) / 0.34);
-        set("--p", unit(t / 0.7).toFixed(4));
+        const p = unit(t / 0.7);
+        set("--p", p.toFixed(4));
+        sharp.style.visibility = p < 0.95 ? "visible" : "hidden"; // no links on a picture you cannot see
         set("--q", q.toFixed(4));
         set("--y", Math.min(extra, Math.max(0, window.scrollY - travel)).toFixed(1) + "px");
         intro.style.visibility = q > 0 ? "visible" : "hidden";

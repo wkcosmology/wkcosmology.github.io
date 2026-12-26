@@ -15,6 +15,7 @@
         <script charset="utf-8" src="/js/presentation.js"></script>
         <link rel="shortcut icon" type="image/png" href="/image/favicon.png" />
         <meta content="width=device-width, initial-scale=1" name="viewport" />
+        <link rel="stylesheet" href="/css/talks.css?v=4" type="text/css" />
     </head>
     <body>
         <header class="topnav">
@@ -23,12 +24,20 @@
                 display_topnav();
             </script>
         </header>
-        <div class="page">
-            <h1>Presentations</h1>
-            <div id="softwares"></div>
-            <script charset="utf-8">
-                display_presentations();
-            </script>
-        </div>
+        <main id="kwtalks">
+            <div class="tk-map" role="group" aria-label="World map of the places where I gave talks">
+                <div class="tk-land"></div>
+            </div>
+            <div class="tk-list" tabindex="0" aria-label="List of talks">
+                <div class="tk-inner">
+                    <div class="tk-head">
+                        <div><h1>Presentations</h1><span class="tk-count" aria-live="polite"></span></div>
+                        <button type="button" class="tk-all" aria-pressed="true">All talks</button>
+                    </div>
+                    <ol></ol>
+                </div>
+            </div>
+        </main>
+        <script charset="utf-8" src="/js/talks_map.js?v=4"></script>
     </body>
 </html>
