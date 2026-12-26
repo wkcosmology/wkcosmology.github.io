@@ -12,11 +12,54 @@
 #   video         url to a recording; renders a "[video]" link
 
 [[talk]]
+title = "Joint L-Galaxies / GAEA workshop"
+description = "A unified picture of scaling relations for star-forming galaxies: What we can learn from the two mass-continuity equations"
+date = "01 Dec 2026"
+place = "Trieste"
+lonlat = [13.77, 45.65]
+slide = "https://drive.google.com/file/d/1NYHNA9nCQ6vtg3r_LdfowzLCzB9tF0u4/view?usp=drive_link"
+
+[[talk]]
+title = "SWIFTCON 2026"
+description = "A unified picture of scaling relations for star-forming galaxies"
+date = "23 Oct 2026"
+place = "Leiden"
+slide = "https://drive.google.com/file/d/1uockiXZQbOMscYzT72LpjYjRumoiBf3R/view?usp=drive_link"
+
+[[talk]]
 title = "DEEP Theory meeting"
 description = "From inflow-driven To equilibrium: A unified picture of the fundamental metallicity relation"
 date = "31 Aug 2026"
 place = "Santa Cruz"
 slide = "https://drive.google.com/file/d/1CrPMwZdbkamfPjS0um6yWaIuaFL0TG1a/view?usp=sharing"
+
+[[talk]]
+title = "Astro Seminar @ IPMU"
+description = "From inflow-driven To equilibrium: How the baryon cycle shapes the metallicity of galaxies across cosmic time"
+date = "17 Aug 2026"
+place = "Kashiwa"
+slide = "https://drive.google.com/file/d/1ao1rkKLi0Vi_Ww2oPd2RVhzP84uDAx_2/view?usp=drive_link"
+
+[[talk]]
+title = "Colloquium of the Department of Galaxies and Cosmology @ NAOC"
+description = "FORGED IN QUENCHING: An EAGLE's view of morphological transformation for star-forming and quiescent galaxies"
+date = "23 Apr 2026"
+place = "Beijing"
+slide = "https://drive.google.com/file/d/1LMPzbzs5k938d7TDtXritvaigwhFs8hK/view?usp=sharing"
+
+[[talk]]
+title = "Informal talk @ Tsinghua University"
+description = "Metallicity as an Astrophysical Diagnostic"
+date = "22 Apr 2026"
+place = "Beijing"
+slide = "https://drive.google.com/file/d/1kmPE_0hLsGuwRL7W-ZGDaOT6-BVSiqKq/view?usp=drive_link"
+
+[[talk]]
+title = "Astro Seminar @ KIAA, Peking University"
+description = "FORGED IN QUENCHING: An EAGLE's view of morphological transformation for star-forming and quiescent galaxies"
+date = "22 Apr 2026"
+place = "Beijing"
+slide = "https://drive.google.com/file/d/1t6IdmnopOhglxZFZ5o1ODnGYrqzF_G_V/view?usp=drive_link"
 
 [[talk]]
 title = "Astronomy Seminar @ Westlake University (invited)"
@@ -31,6 +74,14 @@ description = "FORGED IN QUENCHING: An EAGLE's view of morphological transformat
 date = "16 Apr 2026"
 place = "Nanjing"
 slide = "https://drive.google.com/file/d/1spUAxFFwtX8ENReUTq4g8aFYnJiQ2XgK/view?usp=sharing"
+
+[[talk]]
+title = "DEX-XXII: 22nd Durham-Edinburgh eXtragalactic Workshop"
+description = "An EAGLE's View of Galaxy Size Evolution Across Cosmic Time"
+date = "09 Jan 2026"
+place = "Edinburgh"
+lonlat = [-3.19, 55.95]
+slide = "https://drive.google.com/file/d/1FlEWiOalqSgrzYZ8-_CH00QEvKc8unrp/view?usp=drive_link"
 
 [[talk]]
 title = "Astrophysics Research Institute Seminar (invited)"
