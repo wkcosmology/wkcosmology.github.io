@@ -1,3 +1,13 @@
+// subpages without their own tab in the menu: page file name -> tab to underline
+const NAV_PARENT = {
+    cosmic_web: "research",
+    baryon_cycle: "research",
+    smbh_agn: "research",
+    morphology: "research",
+    galaxy_formation: "research",
+    publication_all: "publication",
+};
+
 // display the sticky top navigation bar for main pages
 function display_topnav() {
     let topnav = document.querySelector("#topnav");
@@ -8,7 +18,8 @@ function display_topnav() {
 
             let file = location.href.split("/").pop().split(".")[0];
             if (file === "") file = "index";
-            let select = topnav.querySelector("#" + file);
+            // subpages underline the tab they belong to
+            let select = topnav.querySelector("#" + (NAV_PARENT[file] || file));
             if (select) select.className = "select";
 
             let toggle = topnav.querySelector("#topnav-toggle");
