@@ -1,0 +1,123 @@
+# Selected publications shown on /about/publication.html
+# (drawn by /js/selected_publications.js)
+#
+# TO ADD A PAPER: copy one [[paper]] block, paste it where you want it to
+# appear, and change the values. Papers are shown in the order of this file.
+# To hide a paper without deleting it, add the line:  hidden = true
+#
+# Every value goes on ONE line, with text in double quotes "...".
+# To write a double quote inside the text, use \"
+#
+# Keys:
+#   theme     "Baryon cycle", "Cosmic web", "Morphology" or "Black holes and AGN"
+#             (any other name also works, in a neutral colour)
+#   title     paper title                                         (required)
+#   journal   journal or status, such as "Accepted, MNRAS"
+#   arxiv     arXiv number only, such as "2608.04784"
+#   figure    image file name inside /image/selected/  (leave out if none yet)
+#             (use a 3:2 image, such as 1584 x 1056, with a transparent background)
+#   alt       one sentence describing the figure, for screen readers
+#   point1, point2, point3, ...   the bullets, as many as you like
+#   blog      optional address of a blog post, such as "/blog/html/shmr.html"
+#
+# In the bullets:  **bold**   V_{max} for subscripts   10^{12} for superscripts
+
+[[paper]]
+theme = "Baryon cycle"
+title = "Inflow-driven galaxy evolution I. Revealing the physics of the fundamental metallicity relation"
+journal = "Submitted to MNRAS, 2026"
+arxiv = "2608.04784"
+figure = "01-fundamental-metallicity-relation.png"
+alt = "Gas metallicity rises with the ratio of stellar to gas mass, then levels off in equilibrium at a height set by the outflow."
+point1 = "We derived **a unified framework for the chemical evolution of galaxies** from the two mass-continuity equations. It gives the first self-consistent explanation of the fundamental metallicity relation (FMR) and its redshift invariance to z ~ 3."
+point2 = "The shape of the FMR shows that **galaxies evolve from the inflow-driven regime to equilibrium**. In the inflow-driven regime, gas metallicity follows the ratio of stellar mass to gas mass. In equilibrium, it is set by the outflow strength."
+point3 = "The coefficient α in μ = log M_{★} − α log SFR **encodes the star formation law**, namely how star formation efficiency (SFE) varies with stellar mass and redshift."
+point4 = "The FMR is **a projection of the gaseous FMR** through SFR = SFE × M_{gas}."
+point5 = "This turns metallicity scaling relations into a quantitative probe of the baryon cycle across cosmic history."
+point6 = "Many earlier analytic models assume that gas metallicity is already in equilibrium. We found that most star-forming galaxies have not reached equilibrium, especially at low stellar mass and at z ≳ 2, so **the time evolution of metallicity has to be followed explicitly** to explain the FMR."
+
+[[paper]]
+theme = "Baryon cycle"
+title = "Inflow-driven galaxy evolution II. A hierarchy in the scaling relations of star-forming galaxies"
+journal = "Accepted, MNRAS"
+arxiv = "2610.12394"
+figure = "02-hierarchy-of-relations.png"
+alt = "Ring diagram. Halo formation time, star formation efficiency and mass-loading factor at the centre feed three scaling relations in the middle ring. The outer ring shows three relations that each link three quantities."
+point1 = "We identified **a hierarchy among the three primary scaling relations** of star-forming galaxies: the star-forming main sequence (SFMS), the gas-to-stellar mass relation and the mass–metallicity relation (MZR)."
+point2 = "Halo formation time sets the SFMS. Combined with the star formation efficiency, the SFMS gives the gas-to-stellar mass relation. Combined with the mass-loading factor, the gas-to-stellar mass relation gives the MZR."
+point3 = "The hierarchy also explains **three higher-dimensional relations**: the FMR, its gaseous counterpart (gFMR) and the fundamental plane of star formation."
+point4 = "All three primary relations correlate with **galaxy size**, which traces star formation efficiency through the star formation law."
+
+[[paper]]
+theme = "Morphology"
+title = "Forged in Quenching: morphological transformation across star-forming and quiescent galaxies in EAGLE"
+journal = "Accepted, MNRAS"
+arxiv = "2609.16187"
+figure = "03-compact-galaxies-quench.png"
+alt = "At the same stellar mass and merger history, an extended galaxy grows a small black hole and keeps forming stars, while a compact galaxy quickly grows a massive black hole and is quenched."
+point1 = "We traced the progenitors of star-forming and quiescent central galaxies in EAGLE back to z ≳ 4, and identified **four channels that link morphology to quenching**."
+point2 = "(1) **Mergers** increase galaxy size, suppress rotation and grow the central black hole. The accumulated black hole mass then quenches the galaxy."
+point3 = "(2) **Morphology-dependent black hole growth.** At fixed merger history, compact, dispersion-dominated galaxies grow their black holes faster and are preferentially quenched."
+point4 = "(3) **Galaxy size.** At fixed stellar mass and black hole mass, more compact galaxies are more likely to be quenched."
+point5 = "(4) **Post-quenching evolution.** Disc instability turns compact oblate discs into prolate galaxies. Their size grows and their rotation is suppressed, with little growth in stellar mass."
+point6 = "We tested **progenitor bias** by comparing quiescent galaxies just before quenching with star-forming galaxies of the same stellar mass. They were already smaller, with lower disc fractions and more massive black holes, so **progenitor bias is ruled out as the dominant driver**."
+point7 = "We separated **the mass–size relation by merger history**. Star-forming and quiescent galaxies follow similar relations when they are merger-rich. When they are merger-poor, quiescent galaxies are more compact at all stellar masses, so **the size difference comes from the merger-poor population**."
+
+[[paper]]
+theme = "Cosmic web"
+title = "Gravitational potential drives the concentration dependence of the stellar mass–halo mass relation"
+journal = "MNRAS 546, 2025"
+arxiv = "2511.20165"
+figure = "04-gravitational-potential.png"
+alt = "Stellar mass against halo mass, coloured by halo concentration. At fixed halo mass, galaxies above the median sit in high-concentration haloes with deep potentials, and those below sit in low-concentration haloes with shallow potentials."
+point1 = "Using the COLIBRE simulations, we showed that **more concentrated haloes host more massive galaxies** at fixed halo mass, most strongly between 10^{11} and 10^{12} solar masses."
+point2 = "We tested two explanations. If **early formation** is the cause, concentration should correlate with stellar age, and stellar age with stellar mass. If **the depth of the potential** is the cause, concentration should correlate with stellar metallicity, even at fixed stellar mass."
+point3 = "Stellar age correlates with concentration but barely with stellar mass, so early formation cannot explain the trend."
+point4 = "Stellar metallicity correlates with both, and its correlation with concentration remains at fixed halo mass and stellar mass. This supports **the gravitational potential** as the cause: deeper wells suppress outflows, so galaxies retain more baryons and metals."
+
+[[paper]]
+theme = "Black holes and AGN"
+title = "Testing galaxy formation models with the stellar mass–halo mass relations for star-forming and quiescent galaxies"
+journal = "ApJ 980, 233"
+arxiv = "2408.07743"
+figure = "05-stellar-to-halo-mass.png"
+alt = "Star-forming and quiescent galaxies follow separate stellar-to-halo mass relations in observations, but nearly the same one in TNG, Illustris and EAGLE."
+point1 = "We used the stellar mass–halo mass relations of star-forming and quiescent galaxies as **a stringent test of galaxy formation models**. Observations show that quiescent centrals live in more massive haloes at fixed stellar mass."
+point2 = "**L-GALAXIES reproduces this difference, but TNG, Illustris and EAGLE do not.**"
+point3 = "We found that quiescent galaxies in TNG and Illustris live in **early-formed haloes**. They gain stellar mass faster at early times, which compensates for the growth they lose after quenching. The two populations then have similar stellar masses at fixed halo mass."
+point4 = "In L-GALAXIES, quenching depends only weakly on halo assembly. Star-forming galaxies keep growing after the others quench, and end up 0.3 to 0.4 dex more massive. **The observations favour this scenario.**"
+
+[[paper]]
+theme = "Cosmic web"
+title = "An efficient and robust method to estimate halo concentration based on the method of moments"
+journal = "MNRAS 527, 10760, 2024"
+arxiv = "2310.00200"
+figure = "06-halo-concentration.png"
+alt = "NFW density profiles on logarithmic axes for concentrations of 4 and 20, with R1 at 0.49 and 0.36 of the virial radius, and the equation that gives R1 from the concentration."
+point1 = "We developed **a halo concentration estimator that needs no profile fitting**. It uses the first moment of the density profile, R_{1}, which varies monotonically with the NFW concentration."
+point2 = "For ideal NFW haloes with only 100 particles, its systematic error is **below 0.5%**, compared with about 10% for profile fitting and 30% for the V_{max}/V_{vir} method."
+point3 = "The method is now used in the **SOAP** and **AHF** codes, and in the **FLAMINGO** and **COLIBRE** simulations."
+
+[[paper]]
+theme = "Baryon cycle"
+title = "Environmental dependence of the mass–metallicity relation in cosmological hydrodynamical simulations"
+journal = "ApJ 951, 66, 2023"
+arxiv = "2305.08161"
+figure = "07-environment-metallicity.png"
+alt = "Two mass-metallicity relations that cross. In massive haloes, low-mass satellites are richer in metals and massive centrals are poorer."
+point1 = "Using cosmological hydrodynamical simulations from z = 0 to z ≳ 2, we showed that environment affects gas metallicity **in opposite ways for central and satellite galaxies**."
+point2 = "At fixed stellar mass, **centrals in massive haloes are more metal-poor**. The cause is accretion of metal-poor gas at high redshift and AGN feedback at low redshift."
+point3 = "**Satellites in massive haloes are more metal-rich**, because their gas accretion is suppressed and their existing gas is stripped."
+point4 = "The predicted difference between protocluster and field galaxies agrees with recent observations, such as the MAMMOTH-Grism survey."
+
+[[paper]]
+theme = "Cosmic web"
+title = "Dissect two-halo galactic conformity effect for central galaxies: the dependence of star formation activities on the large-scale environment"
+journal = "MNRAS 523, 1268, 2023"
+arxiv = "2304.06886"
+figure = "08-backsplash-galaxies.png"
+alt = "Left, star-forming galaxies fall into a massive halo on parabolic orbits and end up outside it as quenched backsplash galaxies. Right, the quenched fraction of low-mass central galaxies rises close to a massive halo, and the rise disappears without backsplash galaxies."
+point1 = "In SDSS, low-mass central galaxies are more often quenched in dense regions, mainly when they lie close to a more massive halo. This contributes to **the two-halo conformity signal**."
+point2 = "Using IllustrisTNG, we showed that this low-mass signal comes from **backsplash galaxies**: centrals today that were once satellites of another halo. The signal disappears once they are removed."
+point3 = "Backsplash galaxies make up **more than half of the centrals within 2 R_{200}** of massive haloes. The fraction falls to 20% or less by 4 R_{200}."
+point4 = "Removing SDSS centrals within 4 R_{200} of a more massive halo also removes most of the observed low-mass signal, which suggests **the same origin in the real Universe**."
