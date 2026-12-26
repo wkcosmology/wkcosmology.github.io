@@ -66,7 +66,7 @@ point7 = "We separated **the mass–size relation by merger history**. Star-form
 [[paper]]
 theme = "Cosmic web"
 title = "Gravitational potential drives the concentration dependence of the stellar mass–halo mass relation"
-journal = "MNRAS 546, 2025"
+journal = "MNRAS 546, stag110, 2026"
 arxiv = "2511.20165"
 figure = "04-gravitational-potential.png"
 alt = "Stellar mass against halo mass, coloured by halo concentration. At fixed halo mass, galaxies above the median sit in high-concentration haloes with deep potentials, and those below sit in low-concentration haloes with shallow potentials."
@@ -78,7 +78,7 @@ point4 = "Stellar metallicity correlates with both, and its correlation with con
 [[paper]]
 theme = "Black holes and AGN"
 title = "Testing galaxy formation models with the stellar mass–halo mass relations for star-forming and quiescent galaxies"
-journal = "ApJ 980, 233"
+journal = "ApJ 980, 233, 2025"
 arxiv = "2408.07743"
 figure = "05-stellar-to-halo-mass.png"
 alt = "Star-forming and quiescent galaxies follow separate stellar-to-halo mass relations in observations, but nearly the same one in TNG, Illustris and EAGLE."

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Collaboration</title>
+    <link rel="stylesheet" href="/css/styles.css" type="text/css">
+    <link rel="stylesheet" href="/css/collaboration.css?v=6" type="text/css">
+    <link rel="shortcut icon" type="image/png" href="/image/favicon.png">
+    <script charset="utf-8" src="/js/sidebar.js"></script>
+    <script charset="utf-8" src="/js/publication.js"></script>
+  </head>
+  <body>
+    <header class="topnav">
+      <div id="topnav"></div>
+      <script charset="utf-8">display_topnav();</script>
+    </header>
+    <main id="kwnet">
+      <div class="nt-stage">
+      <div class="pick" role="group" aria-label="View of the network">
+        <span>View</span>
+        <button type="button" data-v="web" aria-pressed="true">Cosmic web</button>
+        <button type="button" data-v="halo" aria-pressed="false">Halo</button>
+        <button type="button" data-v="arcs" aria-pressed="false">Arcs</button>
+        <input class="nt-find" list="names" placeholder="Find a name" aria-label="Find a collaborator" autocomplete="off">
+        <datalist id="names"></datalist>
+      </div>
+      <div class="nt-map"></div>
+      <button type="button" class="nt-up" aria-expanded="false">Papers</button>
+      <section class="nt-list" aria-label="Papers">
+        <div class="nt-in">
+          <div class="nt-head">
+            <div><h1>Collaborators</h1><span class="nt-n" aria-live="polite"></span></div>
+            <button type="button" class="nt-all" hidden>All papers</button>
+            <button type="button" class="nt-down" aria-label="Back to the graph"></button>
+          </div>
+          <div class="nt-clip"><div class="nt-roll"><ol></ol></div></div>
+        </div>
+      </section>
+      </div>
+      <div class="nt-space"></div>
+    </main>
+    <script charset="utf-8" src="/js/collaboration.js?v=6"></script>
+  </body>
+</html>

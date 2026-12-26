@@ -23,7 +23,7 @@
 [[first_author]]
 title = "Inflow-driven galaxy evolution - II. A hierarchy in the scaling relations of star-forming galaxies"
 authors = "**Kai Wang†**, Carlton Baugh, Sownak Bose, Shaun Cole, Carlos S. Frenk, Cedric Lacey, Julio F. Navarro, Kyle A. Oman, Amélie Saintonge, Tom Theuns"
-journal = "2026, submitted to MNRAS"
+journal = "2026, MNRAS in press"
 arxiv = "2610.12394"
 
 [[first_author]]
@@ -35,8 +35,14 @@ arxiv = "2608.04784"
 [[first_author]]
 title = "Forged in Quenching: Morphological Transformation across Star-forming and Quiescent Galaxies in EAGLE"
 authors = "**Kai Wang†**, Carlton Baugh, Sownak Bose, Shaun Cole, Carlos S. Frenk, Hao Fu, Cedric Lacey, Shengdong Lu, Aaron Ludlow, Peder Norberg, Yingjie Peng, Katy L. Proctor, Isabel Santos-Santos, Francesco Shankar, Tom Theuns, Enci Wang, Tao Wang, Vivienne Wild"
-journal = "2026, submitted to MNRAS"
+journal = "2026, accepted for publication in MNRAS"
 arxiv = "2609.16187"
+
+[[first_author]]
+title = "Ruffled Feathers: Merger-driven galaxy size growth and structural transformation in EAGLE"
+authors = "**Kai Wang†**, Carlton Baugh, Sownak Bose, Shaun Cole, Carlos S. Frenk, Cedric Lacey, Shengdong Lu, Peder Norberg, Isabel Santos-Santos, Francesco Shankar, Tom Theuns, Tao Wang"
+journal = "2026, submitted to MNRAS"
+arxiv = "2608.05835"
 
 [[first_author]]
 title = "Local Group Analogues in a cosmological context - I. Relating the velocity structure to the cosmic web"
@@ -47,7 +53,7 @@ arxiv = "2601.08419"
 [[first_author]]
 title = "Gravitational potential drives the concentration dependence of the stellar mass-halo mass relation"
 authors = "**Kai Wang†**, Joop Schaye, Alejandro Benítez-Llambay, Evgenii Chaikin, Carlos S. Frenk, Filip Huško, Robert J. McGibbon, Sylvia Ploeckinger, Alexander J. Richings, Matthieu Schaller, James W. Trayford"
-journal = "2025, MNRAS 546 2"
+journal = "2026, MNRAS 546 stag110"
 arxiv = "2511.20165"
 
 [[first_author]]
@@ -57,9 +63,15 @@ journal = "2025, ApJ 994 220"
 arxiv = "2510.24886"
 
 [[first_author]]
+title = "The origin of the galaxy size-stellar metallicity relation - I. A semi-analytical perspective"
+authors = "**Kai Wang†**"
+journal = "2026, MNRAS 545 staf2113"
+arxiv = "2510.02573"
+
+[[first_author]]
 title = "Testing galaxy formation models with the stellar mass-halo mass relations for star-forming and quiescent galaxies"
 authors = "**Kai Wang†**, Yingjie Peng†"
-journal = "2024, ApJ 980 233"
+journal = "2025, ApJ 980 233"
 arxiv = "2408.07743"
 blog = "/blog/html/shmr.html"
 
@@ -112,6 +124,12 @@ arxiv = "2211.00485"
 blog = "/blog/html/connect_galaxies.html"
 
 [[first_author]]
+title = "Finding proto-clusters to trace galaxy evolution: I. The finder and its performance"
+authors = "**Kai Wang†**, H.J. Mo, Cheng Li, Yangyao Chen"
+journal = "2021, MNRAS 505 3892"
+arxiv = "2104.12223"
+
+[[first_author]]
 title = "Identifying galaxy groups at high redshift from incomplete spectroscopic data: I. The group finder and application to zCOSMOS"
 authors = "**Kai Wang†**, H.J. Mo, Cheng Li, Jiacheng Meng, Yangyao Chen"
 journal = "2020, MNRAS 499 89"
@@ -121,14 +139,14 @@ links = [["Public group catalog", "https://github.com/wkcosmology/zCOSMOS-bright
 
 [[first_author]]
 title = "Thermal gravitational-wave background in the general pre-inflationary scenario"
-authors = "**Kai Wang**, Larissa Santo, Jun-Qing Xia, Wen Zhao†"
+authors = "**Kai Wang**, Larissa Santos, Jun-Qing Xia, Wen Zhao†"
 journal = "2017, JCAP 01 053"
 arxiv = "1608.04189"
 
 [[first_author]]
 title = "Smoothing methods comparison for CMB E- and B-mode separation"
 authors = "Yi-Fan Wang, **Kai Wang†**, Wen Zhao"
-journal = "2016, Research in Astronomy and Astrophysics 16 4"
+journal = "2016, Research in Astronomy and Astrophysics 16 59"
 arxiv = "1511.01220"
 
 # ---------------------------------------------------------------------------
@@ -136,51 +154,105 @@ arxiv = "1511.01220"
 # ---------------------------------------------------------------------------
 
 [[coauthor]]
+title = "From Halos to Galaxies. XIV: Why Central Pure Disk Galaxies Survive: Halo Mass, Disk Stability, and Weak Quenching Pathways"
+authors = "Xingye Zhu, Yingjie Peng, Dingyi Zhao, Luis C. Ho, Houjun Mo, Fangzhou Jiang, Alvio Renzini, Xiaohu Yang, Qiusheng Gu, Feng Yuan, Xi Kang, Hao Fu, **Kai Wang**, Song Huang, Peng Wang, Jing Dou, Zeyu Gao, Yukun Liu, Roberto Maiolino, Canpo Su, Bitao Wang, Yu-Chen Wang, Bingxiao Xu, Kunyao Zhao"
+journal = "2026, accepted for publication in ApJ"
+arxiv = "2612.15670"
+
+[[coauthor]]
+title = "The KMOS+ALMA Observations of Sub-mm Sources (KAOSS) Survey: Testing the link between high redshift submillimetre galaxies and local massive early-types"
+authors = "D. J. Taylor, A. M. Swinbank, Ian Smail, U. Dudzeviciute, J. E. Birkin, Fang Xia An, Scott C. Chapman, Chian-Chou Chen, C. J. Conselice, J. S. Dunlop, D. Farrah, B. Gullberg, J. A. Hodge, Zefeng Li, Y. Matsuda, A. Puglisi, E. Schinnerer, **Kai Wang**, P. P. van der Werf"
+journal = "2026, MNRAS in press"
+arxiv = "2612.08205"
+
+[[coauthor]]
+title = "Less is More: Unbiased Galaxy Clustering from Fewer Merger Trees"
+authors = "Oscar J. Hickman, Sownak Bose, **Kai Wang**, Carlton M. Baugh, Baojiu Li"
+journal = "2026, submitted to MNRAS"
+arxiv = "2611.13083"
+
+[[coauthor]]
+title = "Self Calibrated Galaxy Groups from the DESI DR1 Bright Galaxy Survey"
+authors = "I. Williams, J. Tinker, **K. Wang**, J. Aguilar, S. Ahlen, F. Beutler, D. Bianchi, D. Brooks, A. Carnero Rosell, F. J. Castander, T. Claybaugh, S. Cole, A. de la Macorra, J. E. Forero-Romero, E. Gaztanaga, S. Gontcho A Gontcho, G. Gutierrez, C. Hahn, M. Ishak, S. Juneau, R. Kehoe, A. Kremin, C. Lamman, M. Landriau, L. Le Guillou, A. Leauthaud, M. Manera, A. Meisner, R. Miquel, J. Moustakas, S. Nadathur, E. Paillas, W. J. Percival, F. Prada, I. Perez-Rafols, C. Ravoux, A. J. Ross, G. Rossi, R. Ruggeri, L. Samushia, E. Sanchez, C. Saulder, D. Schlegel, J. Silber, M. Siudek, G. Tarle, R. Vaisakh, B. A. Weaver"
+journal = "2026, submitted to ApJ"
+arxiv = "2610.20919"
+
+[[coauthor]]
+title = "Mergers may not be the main channel for galaxy stellar mass growth at redshift z ≳ 5: Predictions from cosmological hierarchical models and simulations"
+authors = "Hao Fu, Mohammadreza Ayromlou, Francesco Shankar, Andrea Lapi, Daniel Roberts, Feng Yuan, Maulik Bhatt, Evgenii Chaikin, Simona Gallerani, Luca Graziani, Antonio La Marca, George Mountrichas, Yingjie Peng, Haocheng Wang, **Kai Wang**"
+journal = "2026, accepted for publication in ApJ"
+arxiv = "2610.17575"
+
+[[coauthor]]
+title = "Fountain pattern of baryon cycle revealed in galaxy ecosystems"
+authors = "Chengyu Ma, Yangyao Chen, Enci Wang, Houjun Mo, Huiyuan Wang, Tao Wang, Qirong Yuan, Min Du, Zhaozhou Li, **Kai Wang**, Cheqiu Lyu, Haoran Yu, Zeyu Chen, Xiaoxuan Chen"
+journal = "2026, submitted to SCPMA"
+arxiv = "2609.21374"
+
+[[coauthor]]
+title = "Reconstructing the Projected Dark Matter Field across 0.1-100 Mpc Scales from the SDSS Survey"
+authors = "Kunyao Zhao, Yingjie Peng, Dingyi Zhao, Xiaohu Yang, Luis C. Ho, **Kai Wang**, Jing Dou, Zeyu Gao, Qiusheng Gu, Yukun Liu, Roberto Maiolino, Houjun Mo, Alvio Renzini, Canpo Su, Bitao Wang, Yu-Chen Wang, Bingxiao Xu, Feng Yuan, Xingye Zhu"
+journal = "2026, ApJL 1010 L17"
+arxiv = "2609.19295"
+
+[[coauthor]]
+title = "Massive Galaxy Halos Contain Less Inner Dark Matter Than Predicted"
+authors = "Yu-Chen Wang, Yingjie Peng, Xiaohu Yang, Luis C. Ho, Dingyi Zhao, Jing Dou, Hao Fu, Zeyu Gao, Qiusheng Gu, Fangzhou Jiang, Yukun Liu, Roberto Maiolino, Houjun Mo, Canpo Su, Bitao Wang, **Kai Wang**, Bingxiao Xu, Feng Yuan, Kunyao Zhao, Xingye Zhu"
+journal = "2026, submitted"
+arxiv = "2609.19132"
+
+[[coauthor]]
 title = "No Detectable One-halo Galactic Conformity Signal with Halo-mass Estimates Consistent with Weak-lensing Constraints"
 authors = "Dingyi Zhao, Yingjie Peng, Luis C. Ho, Houjun Mo, Cheqiu Lyu, **Kai Wang**, Yijun Wang, Tao Wang, Jing Dou, Zeyu Gao, Qiusheng Gu, Yukun Liu, Roberto Maiolino, Alvio Renzini, Bitao Wang, Yu-Chen Wang, Bingxiao Xu, Feng Yuan, Kunyao Zhao, Xingye Zhu"
-journal = "Accepted for publication in the ApJL"
+journal = "2026, ApJL 1009 L7"
 arxiv = "2609.11313"
 
 [[coauthor]]
 title = "Cooler Phases of the Circumgalactic Medium Are More Centrally Concentrated: Constraints from Multiphase Absorption Lines"
 authors = "Weiwen Kong, Zeyu Chen, Enci Wang, Haoran Yu, **Kai Wang**, Dongdong Shi, Cheqiu Lyu, Yuxuan Zhang, Haoyi Zhang, Haowen Guan"
-journal = "ApJ 1006 49"
+journal = "2026, ApJ 1006 49"
 arxiv = "2606.04793"
 
 [[coauthor]]
 title = "Beyond the fundamental metallicity relation: galaxy sizes encode the link between inflow and metallicity"
 authors = "N. F. Boardman, V. Wild, D. Scholte, **K. Wang**, N. Vale Asari, A. Saintonge"
-journal = "MNRAS 550 3"
+journal = "2026, MNRAS 550 stag1263"
 arxiv = "2606.13124"
 
 [[coauthor]]
 title = "A Census of Quiescent Galaxies across 0.5 < z < 8 with JWST/MIRI: Mass-dependent Number Density Evolution of Quiescent Galaxies in the Early Universe"
 authors = "Tiancheng Yang, Tao Wang, Ke Xu, Hanwen Sun, Luwenjia Zhou, Lizhi Xie, Gabriella De Lucia, Claudia del P. Lagos, **Kai Wang**, Fabio Fontanot, Qi Guo, Yuxuan Wu, Shiying Lu, Longyue Chen, Michaela Hirschmann"
-journal = "ApJL 1000 L42"
+journal = "2026, ApJL 1000 L42"
 arxiv = "2510.12235"
 
 [[coauthor]]
 title = "The Bigfoot: A footprint of a Coma cluster progenitor at z=3.98"
 authors = "Hanwen Sun, Tao Wang, Emanuele Daddi, Qiaoyang Hao, Ke Xu, David Elbaz, Luwenjia Zhou, Houjun Mo, Huiyuan Wang, Longyue Chen, Yangyao Chen, Shuowen Jin, Yipeng Lyu, Nikolaj Sillassen, **Kai Wang**, Tiancheng Yang"
-journal = "ApJL 993 L49"
+journal = "2025, ApJL 993 L49"
 arxiv = "2508.21356"
 
 [[coauthor]]
 title = "Potential-Driven Metal Cycling: JADES Census of Gas-Phase Metallicity for galaxies at 1 < z < 7"
 authors = "Cheng Jia, Enci Wang, Cheqiu Lyu, Chengyu Ma, Jie Song, Yangyao Chen, **Kai Wang**, Haoran Yu, Zeyu Chen, Jinyang Wang, Yifan Wang, Xu Kong"
-journal = "ApJL 986 L24"
+journal = "2025, ApJL 986 L24"
 arxiv = "2504.18820"
 
 [[coauthor]]
 title = "The physical origin of positive metallicity radial gradients in high-redshift galaxies: insights from the FIRE-2 cosmological hydrodynamic simulations"
 authors = "Xunda Sun, Xin Wang, Xiangcheng Ma, **Kai Wang**, Andrew Wetzel, Claude-André Faucher-Giguère, Philip F. Hopkins, Dušan Kereš, Russell L. Graf, Andrew Marszewski, Jonathan Stern, Guochao Sun, Lei Sun, Keyer Thyme"
-journal = "ApJ 986 179"
+journal = "2025, ApJ 986 179"
 arxiv = "2409.09290"
+
+[[coauthor]]
+title = "From Halos to Galaxies. VI. Improved halo mass estimation for SDSS groups and measurement of the halo mass function"
+authors = "Dingyi Zhao, Yingjie Peng, Yipeng Jing, Xiaohu Yang, Luis C. Ho, Alvio Renzini, Anna R. Gallazzi, Cheqiu Lyu, Roberto Maiolino, Jing Dou, Zeyu Gao, Qiusheng Gu, Filippo Mannucci, Houjun Mo, Bitao Wang, Enci Wang, **Kai Wang**, Yu-Chen Wang, Bingxiao Xu, Feng Yuan, Xingye Zhu"
+journal = "2025, ApJ 979 42"
+arxiv = "2408.12442"
 
 [[coauthor]]
 title = "From Halos to Galaxies. X: Decoding Galaxy SEDs with Physical Priors and Accurate Star Formation History Reconstruction"
 authors = "Zeyu Gao, Yingjie Peng, **Kai Wang**, Luis C. Ho, Alvio Renzini, Anna R. Gallazzi, Filippo Mannucci, Houjun Mo, Yipeng Jing, Xiaohu Yang, Enci Wang, Dingyi Zhao, Jing Dou, Qiusheng Gu, Cheqiu Lyu, Roberto Maiolino, Bitao Wang, Yu-Chen Wang, Bingxiao Xu, Feng Yuan, Xingye Zhu"
-journal = "ApJ 979 66"
+journal = "2025, ApJ 979 66"
 arxiv = "2408.07749"
 
 [[coauthor]]
@@ -190,9 +262,9 @@ journal = "2024, ApJL 969 L25"
 arxiv = "2402.10740"
 
 [[coauthor]]
-title = "Black holes regulate cold gas accretion in massive galaxies"
+title = "Black holes regulate cool gas accretion in massive galaxies"
 authors = "Tao Wang, Ke Xu, Yuxuan Wu, Yong Shi, David Elbaz, Luis C. Ho, Zhi-Yu Zhang, Qiusheng Gu, Yijun Wang, Chenggang Shu, Feng Yuan, Xiaoyang Xia, **Kai Wang**"
-journal = "2024, Nature"
+journal = "2024, Nature 632 1009"
 arxiv = "2311.07653"
 
 [[coauthor]]
@@ -228,18 +300,19 @@ arxiv = "2205.05517"
 [[coauthor]]
 title = "MAHGIC: A Model Adapter for the Halo-Galaxy Inter-Connection"
 authors = "Yangyao Chen, H.J. Mo, Cheng Li, **Kai Wang**, Huiyuan Wang, Xiaohu Yang, Youcai Zhang, Neal Katz"
-journal = "2022, MNRAS 507 2510"
+journal = "2021, MNRAS 507 2510"
 arxiv = "2106.03984"
 
 [[coauthor]]
 title = "The clustering of galaxies in the DESI imaging legacy surveys DR8:I. the luminosity and color dependent intrinsic clustering"
 authors = "Zhaoyu Wang, Haojie Xu, Xiaohu Yang, Y. P. Jing, **Kai Wang**, Hong Guo, Fuyu Dong, Min He"
 journal = "2021, Sci. China Phys. Mech. Astron. 64 289811"
+arxiv = "2106.14159"
 
 [[coauthor]]
-title = "Measuring galaxy abundance and clustering at high redshift from incomplete spectroscopic data: Tests on mock catalogs and application to zCOSMOS"
+title = "Measuring galaxy abundance and clustering at high redshift from incomplete spectroscopic data: Tests on mock catalogs"
 authors = "Jiacheng Meng, Cheng Li, Houjun Mo, Yangyao Chen, **Kai Wang**"
-journal = "2020, ApJ 964 161"
+journal = "2024, ApJ 964 161"
 arxiv = "2008.13733"
 
 [[coauthor]]
@@ -256,19 +329,19 @@ arxiv = "2003.05137"
 
 [[coauthor]]
 title = "Superconducting cosmic strings as sources of cosmological fast radio bursts"
-authors = "Jia-Ni Ye, **Kai Wang**, Yi-Fu Cai"
+authors = "Jiani Ye, **Kai Wang**, Yi-Fu Cai"
 journal = "2017, Eur. Phys. J. C 77:720"
 arxiv = "1705.10956"
 
 [[coauthor]]
 title = "Statistical imprints of CMB B-type polarization leakage in an incomplete sky survey analysis"
-authors = "Larissa Santo, **Kai Wang**, Yangrui Hu, Wenjuan Fang, Wen Zhao"
+authors = "Larissa Santos, **Kai Wang**, Yangrui Hu, Wenjuan Fang, Wen Zhao"
 journal = "2017, JCAP 01 043"
 arxiv = "1612.03564"
 
 [[coauthor]]
 title = "Probing the statistical properties of CMB $B$-mode polarization through Minkowski Functionals"
-authors = "Larissa Santo, **Kai Wang**, Wen Zhao"
+authors = "Larissa Santos, **Kai Wang**, Wen Zhao"
 journal = "2016, JCAP 07 029"
 arxiv = "1510.07779"
 

@@ -1284,3 +1284,13 @@ ul.paper_list, ol.paper_list, .paper_list {
         overscroll-behavior-y: none;
     }
 }
+
+/* six tabs in one row on medium-wide windows */
+@media (min-width: 781px) and (max-width: 1140px) {
+    .topnav-tagline { display: none; }
+    #topnav { padding-left: 20px; padding-right: 20px; }
+    .topnav-menu { gap: 10px; }
+    .topnav-links { gap: 0; }
+    .topnav-links a { padding: 8px 8px; font-size: 16px; }
+    .topnav-social { gap: 10px; padding-left: 10px; }
+}
