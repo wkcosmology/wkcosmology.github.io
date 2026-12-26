@@ -9,7 +9,8 @@ const ME = "Kai Wang";
 const SAME = { "K. Wang": ME, "H.J. Mo": "Houjun Mo", "H. J. Mo": "Houjun Mo", "Y. P. Jing": "Yipeng Jing", "V. Wild": "Vivienne Wild", "A. Saintonge": "Amélie Saintonge", "Carlton M. Baugh": "Carlton Baugh", "S. Cole": "Shaun Cole" };
 const COLORS = ["#70a3eb", "#ebc270", "#70ebe7", "#eb8f70", "#c79be8", "#9fd68a"], PLAIN = "#a9b4c4";
 const NS = "http://www.w3.org/2000/svg", page = document.querySelector("#kwnet"), $ = (s) => page.querySelector(s);
-const text = await fetch("/about/publication.toml").then((r) => r.text());
+const get = (u) => fetch(u).then((r) => (r.ok ? r.text() : ""), () => "");
+const [text, ready] = await Promise.all([get("/about/publication.toml"), get("/about/collaboration_layout.txt")]);
 const data = parse_pub_toml(text);
 const papers = [...(data.first_author || []).map((p) => ({ ...p, lead: 1 })), ...(data.coauthor || [])].map((p, i) => ({ ...p, i, names: p.authors.replace(/[*†]/g, "").split(",").map((s) => s.trim()).map((s) => ({ text: s, id: SAME[s] || s })) }));
 // date as yymm: from the arXiv number, or else the year in "journal"
@@ -35,15 +36,16 @@ const P = [...people.values()].map((p) => Object.assign(p, { n: p.papers.size, L
 let groups = P.map((p) => new Set([p]));
 {
     const deg = (p) => [...p.w.values()].reduce((a, b) => a + b, 0), m2 = P.reduce((a, p) => a + deg(p), 0) || 1;
-    let k = P.map(deg), W = P.map((a) => P.map((b) => a.w.get(b) || 0));
+    const n = P.length, k = Float64Array.from(P, deg), W = new Float64Array(n * n), here = P.map((p, i) => i), at = new Map(P.map((p, i) => [p, i]));
+    P.forEach((a, i) => a.w.forEach((v, b) => { W[i * n + at.get(b)] = v; }));
     for (;;) {
-        let best = 1e-9, at = null;
-        for (let i = 0; i < k.length; i++) for (let j = i + 1; j < k.length; j++) { if (!W[i][j]) continue; const q = W[i][j] / m2 - k[i] * k[j] / m2 / m2; if (q > best) { best = q; at = [i, j]; } }
-        if (!at) break;
-        const [i, j] = at; groups[j].forEach((p) => groups[i].add(p)); k[i] += k[j];
-        W.forEach((r) => { r[i] += r[j]; }); W[i] = W[i].map((v, c) => v + W[j][c]); W[i][i] = 0;
-        groups.splice(j, 1); k.splice(j, 1); W.splice(j, 1); W.forEach((r) => r.splice(j, 1));
+        let best = 1e-9, x = -1, y = -1;
+        for (let u = 0; u < here.length; u++) { const i = here[u], row = i * n, ki = k[i]; for (let v = u + 1; v < here.length; v++) { const j = here[v], w = W[row + j]; if (w === 0) continue; const q = w / m2 - ki * k[j] / m2 / m2; if (q > best) { best = q; x = i; y = j; } } }
+        if (x < 0) break;
+        groups[y].forEach((p) => groups[x].add(p)); k[x] += k[y]; here.splice(here.indexOf(y), 1);
+        for (const c of here) { const w = c === x ? 0 : W[x * n + c] + W[y * n + c]; W[x * n + c] = w; W[c * n + x] = w; }
     }
+    groups = here.map((i) => groups[i]);
     groups = groups.map((g) => [...g].sort((a, b) => b.s - a.s || b.n - a.n)).sort((a, b) => b.reduce((s, p) => s + p.n, 0) - a.reduce((s, p) => s + p.n, 0));
     groups.forEach((g, i) => g.forEach((p) => { p.g = i; p.color = g.length > 3 && COLORS[i] || PLAIN; }));
 }
@@ -82,8 +84,21 @@ function toKai(svg, kai, k) {
     P.filter((p) => p.big).reverse().forEach((p) => { const w = .8 + p.s * k, d = strand(kai, p, jit(.07)); [[w * 2.6, .02 + Math.min(p.s, 4) * .025], [w, along([.1, .28, .46, .62, .74, .8, .84], p.s)]].forEach(([sw, o]) => { const e = S("path", { d, class: o < .2 ? "ed glow" : "ed kai", stroke: p.color, "stroke-width": sw, opacity: o }); e.pair = [kai, p]; svg.append(e); }); });
 }
 
+// ---- ready-made layouts ---------------------------------------------------------------------------
+// about/collaboration_layout.txt holds the cosmic web for common window shapes, so that it need not be worked out on the page.
+// Its first line is a stamp of the people and their strengths. When papers change, the stamp no longer fits and the page
+// works the layout out by itself (a little slower) until you run:  node scripts/collaboration_layout.mjs
+const C64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+const stamp = () => { let h = 2166136261; for (const c of "1|" + P.map((p) => [p.id, p.s.toFixed(3), p.orbit, p.g].join()).join("|")) h = Math.imul(h ^ c.codePointAt(0), 16777619); return "collaboration-layout " + (h >>> 0).toString(36) + " " + P.length; };
+const shapes = (() => { const [first, ...rest] = ready.trim().split("\n"); return first === stamp() ? rest.map((l) => { const [w, h, d] = l.split(" "); return { w: +w, h: +h, d }; }) : []; })();
+function stored(W, H) { // the largest stored shape that fits, stretched to the window (never by more than 15%)
+    let best = null; shapes.forEach((q) => { if (q.w <= W && q.h <= H && W / q.w < 1.15 && H / q.h < 1.15 && (q.w < 700) === (W < 700) && (!best || q.w * q.h > best.w * best.h)) best = q; });
+    if (!best) return false;
+    const v = (i) => (C64.indexOf(best.d[i]) * 64 + C64.indexOf(best.d[i + 1])) / 4095; P.forEach((p, i) => { p.x = v(i * 4) * W; p.y = v(i * 4 + 2) * H; }); return true;
+}
+
 // ---- A: cosmic web -------------------------------------------------------------------------------
-function web(svg, W, H) {
+function plan(W, H) { // where everybody stands
     const kai = { x: W / 2, y: H / 2, n: 0, me: 1, hw: 25, up: 23, dn: 23, r: 19 }, small = W < 700, all = [kai, ...P], f = small ? .8 : 1;
     const big = groups.filter((g) => g.length > 3), ang = new Map(); let acc = 0; const tot = groups.reduce((s, g) => s + g.length + 2, 0);
     // alternate large and small groups around the centre
@@ -97,24 +112,42 @@ function web(svg, W, H) {
     // the closest collaborators stand in a ring right around Kai, everyone else stays outside it
     const near = P.filter((p) => !p.orbit), ring = small ? 88 : Math.max(112, Math.min(W * .115, H * .17 * asp)), turn = (a) => Math.atan2(Math.sin(a), Math.cos(a));
     near.sort((a, b) => turn(ang.get(a.g)) - turn(ang.get(b.g)) || b.s - a.s); { const off = near.map((p, i) => turn(ang.get(p.g)) - i / near.length * 6.283), mean = Math.atan2(off.reduce((s, v) => s + Math.sin(v), 0), off.reduce((s, v) => s + Math.cos(v), 0)); near.forEach((p, i) => { const a = mean + i / near.length * 6.283; p.x = p.fx = kai.x + Math.cos(a) * ring; p.y = p.fy = kai.y + Math.sin(a) * ring / asp; }); }
-    for (let t = 0; t < 520; t++) {
-        const heat = 1 - t / 520, fx = new Float32Array(all.length), fy = new Float32Array(all.length);
+    if (!stored(W, H)) settle();
+    return { kai, links };
+    // let everybody push and pull until they settle. Plain number arrays, because this loop runs millions of times
+    function settle() {
+        const N = all.length, F = (g) => Float64Array.from(all, g), x = F((p) => p.x), y = F((p) => p.y), hw = F((p) => p.hw), up = F((p) => p.up), dn = F((p) => p.dn), s2 = F((p) => (p.me ? 0 : p.s * p.s)), wt = F((p) => (p.big || p.me ? 1.5 : .6)), grp = Int16Array.from(all, (p) => (p.me ? -1 : p.g)), pin = Uint8Array.from(all, (p) => (p.me || p.fx ? 1 : 0)), fx = new Float64Array(N), fy = new Float64Array(N);
         all.forEach((p, i) => { p.k = i; });
-        for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) {
-            const a = all[i], b = all[j]; let dx = a.x - b.x, dy = (a.y - b.y) * asp; const d2 = dx * dx + dy * dy + 30, s = W * H / 2600 * (a.big || a.me ? 1.5 : .6) * (b.big || b.me ? 1.5 : .6) * (a.g === b.g ? .6 : 1) / d2;
-            fx[i] += dx * s / 14; fx[j] -= dx * s / 14; fy[i] += dy * s / 14 / asp; fy[j] -= dy * s / 14 / asp;
+        const la = links.map((l) => l[0].k), lb = links.map((l) => l[1].k), len = links.map(([a, b]) => (a.me ? Math.min(W * .16, 235) : b.big ? 66 : 24)), pull = links.map(([a]) => (a.me ? .02 : .07));
+        const named = P.filter((p) => p.big).map((p) => [p.k, Math.min(W, 1500) * (.035 + .36 / Math.pow(p.s, .85)), .1 + .02 * p.s]), force = W * H / 2600 / 14, gx = small ? .012 : .005, gy = small ? .02 : .006, keep = ring * (small ? 1.12 : 1.4), cx = kai.x, cy = kai.y, a2 = asp * asp;
+        for (let t = 0; t < 520; t++) {
+            fx.fill(0); fy.fill(0);
+            for (let i = 0; i < N; i++) {
+                const xi = x[i], yi = y[i], gi = grp[i], wi = force * wt[i]; let ax = 0, ay = 0;
+                for (let j = i + 1; j < N; j++) { const dx = xi - x[j], dy = yi - y[j], s = wi * wt[j] * (gi === grp[j] ? .6 : 1) / (dx * dx + dy * dy * a2 + 30), px = dx * s, py = dy * s; ax += px; ay += py; fx[j] -= px; fy[j] -= py; }
+                fx[i] += ax; fy[i] += ay;
+            }
+            for (let l = 0; l < la.length; l++) { const a = la[l], b = lb[l], dx = x[b] - x[a], dy = y[b] - y[a], d = Math.sqrt(dx * dx + dy * dy * a2) || 1, s = (d - len[l]) / d * pull[l]; fx[a] += dx * s; fy[a] += dy * s; fx[b] -= dx * s; fy[b] -= dy * s; }
+            for (const [i, R, f] of named) { const dx = cx - x[i], dy = cy - y[i], d = Math.sqrt(dx * dx + dy * dy * a2) || 1, s = (d - R) / d * f; fx[i] += dx * s; fy[i] += dy * s; } // the more papers, the closer to Kai
+            const m = 26 * (1 - t / 520) + 2;
+            for (let i = 1; i < N; i++) { const u = fx[i] + (cx - x[i]) * gx, v = fy[i] + (cy - y[i]) * gy, l = Math.sqrt(u * u + v * v) || 1, s = Math.min(1, m / l); x[i] += u * s; y[i] += v * s; }
+            for (let rep = 0; rep < (t > 380 ? 5 : 1); rep++) { let moved = false; for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
+                const dy = y[i] - y[j], oy = dy < 0 ? dn[i] + up[j] + dy : dn[j] + up[i] - dy; if (oy <= 0) continue;
+                const dx = x[i] - x[j], ox = hw[i] + hw[j] - (dx < 0 ? -dx : dx); if (ox <= 0) continue;
+                const wa = pin[i] ? 0 : pin[j] ? 1 : s2[j] / (s2[i] + s2[j]); moved = true; // the stronger one stays put
+                if (ox < oy) { const s = dx < 0 ? -ox : ox; x[i] += s * wa; x[j] -= s * (1 - wa); } else { const s = dy < 0 ? -oy : oy; y[i] += s * wa; y[j] -= s * (1 - wa); }
+            } if (!moved) break; }
+            for (let i = 1; i < N; i++) {
+                if (pin[i]) { x[i] = all[i].fx; y[i] = all[i].fy; continue; }
+                if (t < 505) { const dx = x[i] - cx, dy = (y[i] - cy) * asp, d = Math.sqrt(dx * dx + dy * dy) || 1; if (d < keep) { x[i] = cx + dx * keep / d; y[i] = cy + dy * keep / d / asp; } }
+                x[i] = Math.max(hw[i] + 6, Math.min(W - hw[i] - 6, x[i])); y[i] = Math.max(up[i] + 8, Math.min(H - dn[i] - 6, y[i]));
+            }
         }
-        links.forEach(([a, b]) => { const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy * asp) || 1, L = a.me ? Math.min(W * .16, 235) : b.big ? 66 : 24, s = (d - L) / d * (a.me ? .02 : .07); fx[a.k] += dx * s; fy[a.k] += dy * s; fx[b.k] -= dx * s; fy[b.k] -= dy * s; });
-        P.forEach((p) => { if (!p.big) return; const dx = kai.x - p.x, dy = kai.y - p.y, d = Math.hypot(dx, dy * asp) || 1, R = Math.min(W, 1500) * (.035 + .36 / Math.pow(p.s, .85)), s = (d - R) / d * (.1 + .02 * p.s); fx[p.k] += dx * s; fy[p.k] += dy * s; }); // the more papers, the closer to Kai
-        all.forEach((p, i) => { if (p.me) return; fx[i] += (W / 2 - p.x) * (small ? .012 : .005); fy[i] += (H / 2 - p.y) * (small ? .02 : .006); const m = 26 * heat + 2, l = Math.hypot(fx[i], fy[i]) || 1, s = Math.min(1, m / l); p.x += fx[i] * s; p.y += fy[i] * s; });
-        for (let rep = 0; rep < (t > 380 ? 5 : 1); rep++) for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) {
-            const a = all[i], b = all[j], ox = a.hw + b.hw - Math.abs(a.x - b.x), oy = a.y < b.y ? a.dn + b.up - (b.y - a.y) : b.dn + a.up - (a.y - b.y); if (ox <= 0 || oy <= 0) continue;
-            const wa = a.me || a.fx ? 0 : b.me || b.fx ? 1 : b.s * b.s / (a.s * a.s + b.s * b.s); // the stronger one stays put
-            if (ox < oy) { const s = a.x < b.x ? -1 : 1; a.x += s * ox * wa; b.x -= s * ox * (1 - wa); } else { const s = a.y < b.y ? -1 : 1; a.y += s * oy * wa; b.y -= s * oy * (1 - wa); }
-        }
-        P.forEach((p) => { if (p.fx) { p.x = p.fx; p.y = p.fy; return; } const dx = p.x - kai.x, dy = (p.y - kai.y) * asp, d = Math.hypot(dx, dy) || 1, m = ring * (small ? 1.12 : 1.4); if (d < m && t < 505) { p.x = kai.x + dx * m / d; p.y = kai.y + dy * m / d / asp; } });
-        P.forEach((p) => { if (p.fx) return; p.x = Math.max(p.hw + 6, Math.min(W - p.hw - 6, p.x)); p.y = Math.max(p.up + 8, Math.min(H - p.dn - 6, p.y)); });
+        P.forEach((p, i) => { p.x = x[i + 1]; p.y = y[i + 1]; });
     }
+}
+function web(svg, W, H) {
+    const { kai, links } = plan(W, H);
     // thin lines: who publishes with whom
     links.forEach(([a, b]) => { if (a.me && b.big) return; const e = S("path", { d: strand(a, b), class: "ed", stroke: b.color, "stroke-width": 1, opacity: b.big ? .3 : .24 }); e.pair = [a, b]; svg.append(e); });
     toKai(svg, kai, .7);
@@ -155,11 +188,20 @@ function arcs(svg, W0, H) {
     svg.append(S("g", { class: "hot" })); q.forEach((p) => svg.append(node(p, p.r, { "font-size": 12 + Math.min(p.s, 6) * .22, transform: `translate(-3 ${p.r + 7}) rotate(74)` })));
 }
 
+if (window.KW_LAYOUT) return window.KW_LAYOUT({ P, plan, stamp, C64 }); // for scripts/collaboration_layout.mjs
+
 // ---- page ----------------------------------------------------------------------------------------
 const views = { web, halo, arcs }; let room = 0, view = page.querySelector(".pick [aria-pressed=true]").dataset.v, chosen = null; const map = $(".nt-map"), sheet = $(".nt-list");
-function draw() { seed = 7; const W = map.clientWidth, H = map.clientHeight, svg = S("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}` }); map.replaceChildren(svg); room = H - 42; views[view](svg, W, room); mark(); }
+const drawn = {}; // each view is kept, so switching back is instant
+function draw() {
+    const W = map.clientWidth, H = map.clientHeight, old = drawn[view];
+    if (old && old.W === W && old.H === H) { old.at.forEach((q, i) => Object.assign(P[i], q)); map.replaceChildren(old.svg); room = H - 42; return mark(); }
+    seed = 7; const svg = S("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}` }), box = document.createDocumentFragment(); box.append(svg);
+    room = H - 42; views[view](svg, W, room); map.replaceChildren(svg);
+    drawn[view] = { W, H, svg, at: P.map(({ x, y, r, el }) => ({ x, y, r, el })) }; mark();
+}
 function mark() {
-    const svg = map.firstChild; svg.classList.toggle("sel", !!(chosen && chosen.el)); const hot = svg.querySelector(".hot"); hot.replaceChildren();
+    const svg = map.firstChild; if (!svg) return; svg.classList.toggle("sel", !!(chosen && chosen.el)); const hot = svg.querySelector(".hot"); hot.replaceChildren();
     P.forEach((p) => { if (p.el) { p.el.classList.toggle("on", p === chosen); p.el.classList.toggle("near", !!chosen && chosen.co.has(p)); } });
     svg.querySelectorAll(".ed").forEach((e) => e.classList.toggle("on", !!chosen && e.pair.includes(chosen)));
     if (chosen && chosen.el) { svg.append(chosen.el); if (map.scrollWidth > map.clientWidth + 2) map.scrollTo({ left: chosen.x - map.clientWidth / 2, behavior: "smooth" }); if (view !== "arcs") { seed = 11; chosen.co.forEach((n, q) => hot.append(S("path", { d: strand(chosen, q), "stroke-width": .6 + (chosen.led.get(q) || 0) * .7, opacity: chosen.led.get(q) ? .75 : .3 }))); } }
@@ -213,5 +255,5 @@ $("#names").append(...P.map((p) => { const o = H("option"); o.value = p.id; retu
 page.querySelectorAll(".pick button").forEach((b) => { b.onclick = () => { view = b.dataset.v; page.querySelectorAll(".pick button").forEach((c) => c.setAttribute("aria-pressed", c === b)); draw(); }; });
 const header = document.querySelector("header.topnav"), menu = () => { if (header && !document.querySelector("#topnav-menu.open")) page.style.setProperty("--nav", header.offsetHeight + "px"); };
 if (header) { menu(); const hs = new ResizeObserver(menu); hs.observe(header); }
-document.fonts.load('16px "Patrick Hand"').finally(() => { draw(); show(null); let w = map.clientWidth, h = map.clientHeight; const ro = new ResizeObserver(() => { if (Math.abs(map.clientWidth - w) + Math.abs(map.clientHeight - h) > 1) { w = map.clientWidth; h = map.clientHeight; draw(); layout(); } }); ro.observe(map); layout(); const lo = new ResizeObserver(layout); lo.observe(sheet); lo.observe($(".nt-roll")); });
+document.fonts.load('16px "Patrick Hand"').finally(() => { draw(); show(null); let w = map.clientWidth, h = map.clientHeight, wait = 0; const ro = new ResizeObserver(() => { if (Math.abs(map.clientWidth - w) + Math.abs(map.clientHeight - h) > 1) { w = map.clientWidth; h = map.clientHeight; clearTimeout(wait); wait = setTimeout(() => { draw(); layout(); }, 90); } }); ro.observe(map); layout(); const lo = new ResizeObserver(layout); lo.observe(sheet); lo.observe($(".nt-roll")); });
 })().catch((e) => console.error("Failed to draw the collaboration network", e));
