@@ -1,0 +1,24 @@
+/* Hand-drawn wheel on /about/research.html. Extends the .galaxy_wheel rules in styles.css. */
+#kwwheel { --art: .30; width: min(800px, 100%, calc(100vh - 150px)); min-width: min(320px, 100%); }
+/* faint cosmic web behind the wheel */
+body:has(#kwwheel) .page { position: relative; z-index: 1; background: none; }
+body:has(#kwwheel)::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .55;
+    background: radial-gradient(circle at 50% 55%, rgba(13,17,23,.75), rgba(13,17,23,.15) 70%), url(/image/wheel/background.webp) center/cover; }
+#kwwheel .petal { stroke: none; }
+#kwwheel .wheel_hub { stroke: none; }
+#kwwheel .petal_link, #kwwheel .hub_link { transition: transform .25s ease, opacity .25s ease; }
+#kwwheel .kw_art { opacity: var(--art); transition: opacity .35s ease; pointer-events: none; }
+#kwwheel .hub_link .kw_art { opacity: calc(var(--art)*.8); }
+#kwwheel .kw_edge { stroke: var(--label); pointer-events: none; }
+#kwwheel .kw_trace { stroke: #f3ede3; stroke-width: 1.7; stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; pointer-events: none; transition: stroke-dashoffset .2s ease, opacity .2s ease; }
+#kwwheel .kw_name { fill: var(--label); stroke: var(--label); stroke-width: .7; pointer-events: none; transition: fill .25s ease, stroke .25s ease; }
+#kwwheel .kw_halo { fill: none; stroke: var(--fill, #141a22); stroke-width: 7; stroke-linejoin: round; opacity: .72; pointer-events: none; }
+
+#kwwheel a:is(:hover, :focus-visible) .kw_art { opacity: .8; }
+#kwwheel a:is(:hover, :focus-visible) .kw_trace { stroke-dashoffset: 0; opacity: .95; transition: stroke-dashoffset .6s ease, opacity .1s ease; }
+#kwwheel a:is(:hover, :focus-visible) .kw_name { fill: #fff; stroke: #fff; }
+#kwwheel a:is(:hover, :focus-visible) :is(.petal, .wheel_hub) { stroke: none; }
+#kwwheel:has(a:is(:hover, :focus-visible)) a:not(:hover, :focus-visible) { opacity: .55; }
+
+@media (hover: none) { #kwwheel { --art: .45; } }
+@media (prefers-reduced-motion: reduce) { #kwwheel *, #kwwheel .petal_link, #kwwheel .hub_link { transition: none !important; } #kwwheel a:is(:hover, :focus-visible) { transform: none; } }

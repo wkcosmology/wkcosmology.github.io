@@ -1,0 +1,60 @@
+/* Collaboration page: hand-drawn network, joint papers below. With js/collaboration.js. */
+@font-face{font-family:"Patrick Hand";src:url(/image/talks/patrick-hand.woff2) format("woff2")}
+#kwnet{--hand:"Patrick Hand",cursive;--amber:#ebc270;position:relative;z-index:1;height:calc(100vh - var(--nav, 62px));min-height:320px;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#3a4a63 transparent;color:#f3ede3;font:17px/1.4 var(--sans-serif-font),sans-serif;text-align:left;--page:min(1040px,calc(100% - 60px))}
+#kwnet *{box-sizing:border-box}
+#kwnet .nt-stage{position:sticky;top:0;height:100%;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr)}
+#kwnet::before{content:"";position:fixed;inset:0;z-index:-1;opacity:.3;background:url(/image/talks/background.webp) center/cover}
+#kwnet button,#kwnet input{font:inherit;color:inherit}
+#kwnet .pick{width:var(--page);margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:10px 0 4px;font-family:var(--hand);font-size:16px}
+#kwnet .pick span{color:#9fb0c8;margin-right:6px}
+#kwnet .pick button,#kwnet .nt-all{border:1.8px solid var(--amber);border-radius:15px 11px 16px 10px/11px 16px 10px 15px;background:rgba(87,70,35,.35);color:#ffe9bd;padding:2px 13px 3px;cursor:pointer;font-family:var(--hand);font-size:16px;line-height:1.25}
+#kwnet .pick button[aria-pressed=true]{background:var(--amber);color:#1a1508}
+#kwnet button:focus-visible,#kwnet input:focus-visible{outline:2px solid #f3ede3;outline-offset:2px}
+#kwnet .nt-map{width:var(--page);margin:0 auto;position:relative;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#3a4a63 transparent}
+#kwnet .nt-map svg{display:block;will-change:transform}
+#kwnet .nt-map text{font-family:var(--hand);fill:#f3ede3;paint-order:stroke;stroke:#0d1117;stroke-width:3px;stroke-linejoin:round}
+#kwnet .nd{opacity:var(--o);cursor:pointer;outline:0;transition:opacity .2s}
+#kwnet .nd .hit{fill:transparent}
+#kwnet .nd .c{fill-opacity:.32;stroke-width:1.9;transition:fill-opacity .2s}
+#kwnet .nd .c2{fill:none;stroke-width:.9;opacity:.6}
+#kwnet .nd.dot .c{fill-opacity:.9;stroke-width:0}#kwnet .nd.dot .c2{display:none}
+#kwnet .nd.quiet text{opacity:0;pointer-events:none}
+#kwnet .nd:hover text,#kwnet .nd:focus-visible text,#kwnet .nd.on text{opacity:1;fill:#ffe9bd}
+#kwnet .nd:hover .c,#kwnet .nd:focus-visible .c{fill-opacity:.8}
+#kwnet .nd.on .c{fill:#c8503a!important;fill-opacity:1;stroke:#ffe3d8!important;stroke-width:2.2}#kwnet .nd.on .c2{stroke:#ffe3d8!important}
+#kwnet .nd:hover,#kwnet .nd:focus-visible,#kwnet .nd.on{opacity:1}
+#kwnet .sel .nd:not(.on):not(.near){opacity:.12}#kwnet .sel .nd:hover{opacity:1!important}
+#kwnet .ed{fill:none;stroke-linecap:round;transition:opacity .2s;pointer-events:none}
+#kwnet .sel .ed{opacity:.09!important}#kwnet .sel .ed.on{opacity:.95!important}
+#kwnet .sel .ed.glow.on{opacity:.15!important}
+#kwnet .hot path{fill:none;stroke:#ffb49f;pointer-events:none}
+#kwnet .ring{fill:none;stroke:#8fb4ea;stroke-width:1.1;opacity:.3}
+#kwnet .me{pointer-events:none}#kwnet .me text{font-size:16.5px;fill:#fff3d6}
+#kwnet .nt-list{position:absolute;left:0;right:0;bottom:0;height:66.667%;z-index:3;outline:0;overflow:hidden;border-top:1.6px solid rgba(235,194,112,.6);border-radius:18px 14px 0 0/14px 18px 0 0;background:#0e131a;box-shadow:0 -14px 40px rgba(0,0,0,.55);transform:translateY(calc(100% + 24px));will-change:transform}
+#kwnet .nt-up,#kwnet .nt-down{border:1.8px solid var(--amber);border-radius:15px 11px 16px 10px/11px 16px 10px 15px;background:#1d1a14;color:#ffe9bd;cursor:pointer;font-family:var(--hand);font-size:16px;line-height:1.25;padding:3px 16px 4px}
+#kwnet .nt-up{position:absolute;left:50%;bottom:9px;transform:translateX(-50%);z-index:2}
+#kwnet .nt-up::after,#kwnet .nt-down::before{content:"";display:inline-block;width:7px;height:7px;margin-left:9px;border:solid currentColor;border-width:1.8px 0 0 1.8px;transform:translateY(2px) rotate(45deg)}
+#kwnet .nt-down{flex:none;padding:3px 12px 4px}#kwnet .nt-down::before{margin:0;transform:translateY(-2px) rotate(225deg)}
+#kwnet .nt-in{width:var(--page);height:100%;margin:0 auto;display:flex;flex-direction:column}
+#kwnet .nt-clip{flex:1;min-height:0;overflow:hidden}#kwnet .nt-roll{padding-bottom:36px;will-change:transform}
+#kwnet .nt-head{flex:none;display:flex;align-items:center;gap:14px;padding:10px 0}
+#kwnet .nt-head div{flex:1;min-width:0}
+#kwnet h1{display:inline;margin:0;padding:0;border:0;color:#f3ede3;text-align:left;font:400 24px/1.15 var(--hand)}
+#kwnet .nt-n{margin-left:10px;font:17px var(--hand);color:#9fb0c8;white-space:nowrap}
+#kwnet .nt-find{width:168px;margin-left:auto;padding:3px 12px;border:1.4px solid #4a5d7c;border-radius:11px 15px 10px 14px/14px 10px 15px 11px;background:rgba(20,28,40,.8);font:16px var(--hand)}
+#kwnet .nt-find::placeholder{color:#9fb0c8}
+#kwnet .nt-all{flex:none}#kwnet .nt-all[hidden]{display:none}
+#kwnet ol{text-align:left;list-style:none;margin:0;padding:0;animation:nt-in .3s ease}
+@keyframes nt-in{from{opacity:0;transform:translateY(7px)}}
+#kwnet li{padding:11px 0;border-top:1px solid rgba(143,180,234,.16)}#kwnet li:first-child{border:0;padding-top:2px}
+#kwnet li p{margin:0;padding:0;text-align:left;font-size:17px;line-height:1.4;color:#f3ede3}#kwnet li .au,#kwnet li .jo{font-size:15px;color:#9fb0c8}
+#kwnet .au button{border:0;background:none;padding:0;cursor:pointer;color:inherit;font-size:15px}#kwnet .au button:hover{color:#f3ede3;text-decoration:underline}
+#kwnet .au .hl{color:#ffb49f}#kwnet .au b{font-weight:400;color:#f3ede3}
+#kwnet .nm,#kwnet h1{white-space:nowrap}
+#kwnet .nt-map{-webkit-mask:linear-gradient(transparent,#000 26px) 0 -26px/100% calc(100% + 26px) no-repeat;mask:linear-gradient(transparent,#000 26px) 0 -26px/100% calc(100% + 26px) no-repeat}
+#kwnet .jo a{color:#e3a857;margin-left:8px}
+@media(max-width:640px){#kwnet{--page:calc(100% - 24px)}#kwnet .pick{gap:6px}#kwnet .nt-find{flex:1 0 100%;margin:2px 0 0}#kwnet .nt-head{gap:6px 10px}#kwnet h1{font-size:22px}#kwnet .nt-n{display:block;margin:0;font-size:16px}}
+@media(max-height:480px){#kwnet .nt-find{flex:none;width:150px;margin:0 0 0 auto}}
+@media(prefers-reduced-motion:reduce){#kwnet *{animation:none!important;transition:none!important}}
+
+@supports (height:100svh){#kwnet{height:calc(100svh - var(--nav, 62px))}}

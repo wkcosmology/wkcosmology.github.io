@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
 
 @font-face {
     font-family: 'Avenir';
@@ -30,6 +31,7 @@
     --mono-font: "Fira Code";
     --sans-serif-font: Avenir;
     --serif-font: "Merriweather";
+    --sketch-font: "Poppins", Avenir, sans-serif;
 
     /* ---------- Core Dark Colors ---------- */
     /* "Warm Signal" palette: cool near-black ground, one warm amber accent. */
@@ -1106,4 +1108,189 @@ ul.paper_list, ol.paper_list, .paper_list {
 .paper_list .journal {
     font-size: 15px;
     line-height: 20px;
+}
+
+/* ===========================================================
+   Selected Publications (.selpub)
+   Hand-drawn sketch + theme + title + journal/arXiv + bullets,
+   one per featured paper. See /about/publication.html.
+   =========================================================== */
+
+.selpub-intro {
+    font-size: 18px;
+    line-height: 26px;
+    color: var(--color-text-main);
+    max-width: 720px;
+    margin: 0 0 10px;
+}
+
+.selpub-list {
+    list-style: none;
+    margin: 30px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+}
+
+.selpub {
+    border-top: 1px solid var(--color-border-soft);
+    padding-top: 36px;
+}
+
+.selpub:first-child {
+    border-top: none;
+    padding-top: 0;
+}
+
+.selpub-sketch {
+    max-width: 420px;
+    margin: 0 auto 22px;
+    background-color: var(--color-bg-surface);
+    border: 1px solid var(--color-border-soft);
+    border-radius: 14px;
+    padding: 14px;
+    box-sizing: border-box;
+}
+
+.selpub-sketch svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
+    font-family: var(--sketch-font);
+}
+
+.selpub-content {
+    min-width: 0;
+}
+
+@media (min-width: 900px) {
+    .selpub {
+        display: flex;
+        align-items: flex-start;
+        gap: 36px;
+    }
+
+    .selpub-sketch {
+        flex: 0 0 380px;
+        margin: 0;
+    }
+
+    .selpub-content {
+        flex: 1 1 auto;
+    }
+}
+
+.selpub-theme {
+    font-family: var(--sans-serif-font);
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--theme, var(--color-link));
+    margin: 0 0 8px;
+}
+
+.selpub-title {
+    font-family: var(--serif-font);
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.35;
+    color: var(--color-heading);
+    margin: 0 0 10px;
+}
+
+.selpub-journal {
+    font-size: 16px;
+    font-family: var(--sans-serif-font);
+    color: var(--color-text-main);
+    margin: 0 0 16px;
+}
+
+.selpub-journal a {
+    color: var(--color-link);
+    text-decoration: underline;
+}
+
+.selpub-bullets {
+    margin: 0;
+    padding-left: 22px;
+    list-style-type: disc;
+}
+
+.selpub-bullets li {
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--color-text-main);
+    margin-bottom: 10px;
+}
+
+.selpub-bullets li:last-child {
+    margin-bottom: 0;
+}
+
+.selpub-foot {
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-border-soft);
+    text-align: center;
+}
+
+.selpub-foot a {
+    font-family: var(--sans-serif-font);
+    font-size: 16px;
+}
+
+@media (max-width: 600px) {
+    .selpub-list {
+        gap: 40px;
+    }
+
+    .selpub {
+        padding-top: 28px;
+    }
+
+    .selpub-sketch {
+        padding: 10px;
+        margin-bottom: 16px;
+    }
+
+    .selpub-theme {
+        font-size: 14px;
+    }
+
+    .selpub-title {
+        font-size: 19px;
+    }
+
+    .selpub-journal {
+        font-size: 14px;
+        margin-bottom: 12px;
+    }
+
+    .selpub-bullets li {
+        font-size: 15px;
+        margin-bottom: 8px;
+    }
+
+    .selpub-intro {
+        font-size: 15px;
+        line-height: 22px;
+    }
+}
+
+/* Stop the page (and the menu bar) bouncing when scrolling past the top or bottom */
+@media (hover: hover) and (pointer: fine) {
+    html {
+        overscroll-behavior-y: none;
+    }
+}
+
+/* six tabs in one row on medium-wide windows */
+@media (min-width: 781px) and (max-width: 1140px) {
+    .topnav-tagline { display: none; }
+    #topnav { padding-left: 20px; padding-right: 20px; }
+    .topnav-menu { gap: 10px; }
+    .topnav-links { gap: 0; }
+    .topnav-links a { padding: 8px 8px; font-size: 16px; }
+    .topnav-social { gap: 10px; padding-left: 10px; }
 }

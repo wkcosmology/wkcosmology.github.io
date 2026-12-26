@@ -1,0 +1,46 @@
+/* Blog catalogue drawn as a halo merger tree. With js/blog_tree.js. Blog posts themselves do not use this file. */
+@font-face { font-family: "Patrick Hand"; src: url(/image/blog/patrick-hand.woff2) format("woff2"); font-display: swap; }
+#kwblog { --hand: "Patrick Hand", var(--sans-serif-font); --tree: 392px; position: relative; z-index: 1; width: min(1080px, 100%); margin: 0 auto; padding: 30px 28px 90px; }
+#kwblog, #kwblog * { box-sizing: border-box; }
+#kwblog::before { content: ""; position: fixed; inset: 0; z-index: -1; opacity: .34; background: url(/image/blog/background.webp) center/cover; }
+#kwblog .bt-head { padding-left: calc(var(--tree) + 22px); min-height: 172px; }
+#kwblog h1 { margin: 0 0 14px; padding: 0; border: 0; font-family: var(--hand); font-weight: 400; font-size: 46px; line-height: 1.1; color: #f3ede3; text-align: left; }
+#kwblog .bt-topics { display: flex; flex-wrap: wrap; gap: 8px 10px; }
+#kwblog .bt-topics button { --c: #f3ede3; margin: 0; padding: 3px 13px 4px; border: 1.6px solid var(--c); border-radius: 14px 10px 15px 9px/10px 15px 9px 14px; background: rgba(13,17,23,.6); color: var(--c); font-family: var(--hand); font-size: 18px; line-height: 1.25; cursor: pointer; transition: background .2s, color .2s; }
+#kwblog .bt-topics button:hover { background: color-mix(in srgb, var(--c) 22%, #0d1117); }
+#kwblog .bt-topics button:focus-visible { outline: 2px solid #f3ede3; outline-offset: 2px; }
+#kwblog .bt-topics button[aria-pressed=true] { background: var(--c); color: #0f141b; }
+
+#kwblog .bt-svg { position: absolute; left: 28px; top: 0; width: var(--tree); height: 100%; pointer-events: none; overflow: visible; }
+#kwblog .bt-svg a { pointer-events: auto; cursor: pointer; }
+#kwblog .bt-halo { transition: transform .2s ease; transform-box: fill-box; transform-origin: center; }
+#kwblog .bt-halo.on { transform: scale(1.28); }
+#kwblog .bt-core { transition: fill-opacity .2s; }
+#kwblog .bt-halo.on .bt-core { fill-opacity: .95; }
+#kwblog .bt-lead { transition: opacity .2s; opacity: .3; }
+#kwblog .bt-lead.on { opacity: 1; }
+
+#kwblog .bt-list { list-style: none; margin: 0; padding: 0 0 0 calc(var(--tree) + 22px); }
+#kwblog .bt-list li { margin: 0; padding: 0; }
+#kwblog .bt-list li[hidden] { display: none; }
+#kwblog .bt-year { padding: 20px 0 4px; font-family: var(--hand); font-size: 27px; line-height: 1.1; color: rgba(243,237,227,.62); }
+#kwblog .bt-post a { display: block; margin: 0 -14px; padding: 11px 14px 13px; border-radius: 12px 9px 13px 8px; color: inherit; text-decoration: none; transition: background .2s; }
+#kwblog .bt-post a:hover, #kwblog .bt-post a:focus-visible, #kwblog .bt-post.on a { background: color-mix(in srgb, var(--c) 13%, transparent); outline: 0; }
+#kwblog .bt-post a:focus-visible { box-shadow: 0 0 0 2px var(--c); }
+#kwblog .bt-title { display: block; font-size: 21px; line-height: 1.3; color: #f3ede3; }
+#kwblog .bt-meta { display: block; margin-top: 3px; font-size: 15px; line-height: 1.35; color: #9fb0c8; }
+#kwblog .bt-meta b { font-weight: 400; color: var(--c); }
+#kwblog .bt-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; margin-top: 5px; font-size: 16px; line-height: 1.45; color: #b4bfce; }
+
+@media (max-width: 860px) {
+    #kwblog { --tree: 96px; padding: 20px 16px 70px 8px; }
+    #kwblog .bt-svg { left: 8px; }
+    #kwblog .bt-head { padding-left: calc(var(--tree) + 10px); min-height: 120px; }
+    #kwblog .bt-list { padding-left: calc(var(--tree) + 10px); }
+    #kwblog h1 { font-size: 38px; }
+    #kwblog .bt-topics button { font-size: 16px; padding: 2px 10px 3px; }
+    #kwblog .bt-post a { margin: 0 -8px; padding: 9px 8px 11px; }
+    #kwblog .bt-title { font-size: 18px; }
+    #kwblog .bt-text { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { #kwblog * { transition: none !important; } }
