@@ -8,6 +8,53 @@ var SELECTED_THEME_COLOURS = {
     "Black holes and AGN": "#70ebe7"
 };
 
+// The tags at the top of the page, in this order: [theme in selected.toml, name shown on the page].
+// Choosing a tag shows only its papers. The choice is kept in the address, such as publication.html#cosmic-web
+var SELECTED_TAGS = [
+    ["Cosmic web", "Cosmic web"],
+    ["Baryon cycle", "Baryon cycle"],
+    ["Morphology", "Morphology"],
+    ["Black holes and AGN", "SMBH & AGN"]
+];
+
+function selected_theme_name(theme) {
+    var tag = SELECTED_TAGS.find(function (t) { return t[0] === theme; });
+    return tag ? tag[1] : theme;
+}
+
+function build_selected_tags(target) {
+    var bar = selected_el("div", "kwpub-tags");
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", "Show papers by topic");
+    var buttons = [];
+    function slug(name) { return name.toLowerCase().replace(/[^a-z]+/g, "-"); }
+    function choose(theme) {
+        buttons.forEach(function (b) { b.el.setAttribute("aria-pressed", String(b.theme === theme)); });
+        Array.from(target.children).forEach(function (paper) {
+            paper.hidden = theme !== null && paper.dataset.theme !== theme;
+        });
+    }
+    function from_address() {
+        var b = buttons.find(function (b) { return b.theme && "#" + slug(b.name) === location.hash; });
+        choose(b ? b.theme : null);
+    }
+    [[null, "All"]].concat(SELECTED_TAGS).forEach(function (t) {
+        var b = selected_el("button", "kwpub-tag");
+        b.type = "button";
+        b.textContent = t[1];
+        b.style.setProperty("--tag", SELECTED_THEME_COLOURS[t[0]] || "#f3ede3");
+        b.addEventListener("click", function () {
+            choose(t[0]);
+            history.replaceState(null, "", location.pathname + location.search + (t[0] ? "#" + slug(t[1]) : ""));
+        });
+        buttons.push({ theme: t[0], name: t[1], el: b });
+        bar.appendChild(b);
+    });
+    window.addEventListener("hashchange", from_address);
+    target.parentNode.insertBefore(bar, target);
+    from_address();
+}
+
 // escape HTML, then allow **bold**, _{sub} and ^{sup}
 function selected_markup(str) {
     return String(str)
@@ -28,6 +75,7 @@ function selected_el(tag, class_name, html) {
 
 function build_selected_paper(entry) {
     var paper = selected_el("div", "kwpub-paper");
+    paper.dataset.theme = entry.theme || "";
     var top = selected_el("div", "kwpub-top");
     var url = entry.arxiv ? "https://arxiv.org/abs/" + entry.arxiv : null;
 
@@ -35,6 +83,8 @@ function build_selected_paper(entry) {
         var holder = selected_el(url ? "a" : "div", "kwpub-figlink");
         if (url) holder.href = url;
         var img = selected_el("img", "kwpub-fig");
+        img.loading = "lazy";   // load each figure only when it is near the screen
+        img.decoding = "async";
         img.src = "/image/selected/" + entry.figure;
         img.alt = entry.alt || "";
         holder.appendChild(img);
@@ -45,7 +95,7 @@ function build_selected_paper(entry) {
 
     var head = selected_el("div", "kwpub-head");
     if (entry.theme) {
-        var theme = selected_el("div", "kwpub-theme", selected_markup(entry.theme));
+        var theme = selected_el("div", "kwpub-theme", selected_markup(selected_theme_name(entry.theme)));
         theme.style.color = SELECTED_THEME_COLOURS[entry.theme] || "#d8c9a8";
         head.appendChild(theme);
     }
@@ -91,6 +141,7 @@ function display_selected_publications() {
             papers.forEach(function (entry) {
                 if (entry.hidden !== true) target.appendChild(build_selected_paper(entry));
             });
+            build_selected_tags(target);
         })
         .catch(function (e) {
             console.error("Failed to load selected.toml", e);

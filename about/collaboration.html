@@ -9,7 +9,7 @@
     <link rel="preload" href="/about/collaboration_layout.txt" as="fetch" crossorigin>
     <link rel="preload" href="/image/talks/patrick-hand.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/styles.css" type="text/css">
-    <link rel="stylesheet" href="/css/collaboration.css?v=8" type="text/css">
+    <link rel="stylesheet" href="/css/collaboration.css?v=9" type="text/css">
     <link rel="shortcut icon" type="image/png" href="/image/favicon.png">
     <script charset="utf-8" src="/js/sidebar.js"></script>
     <script charset="utf-8" src="/js/publication.js"></script>
@@ -26,6 +26,7 @@
         <button type="button" data-v="web" aria-pressed="true">Cosmic web</button>
         <button type="button" data-v="halo" aria-pressed="false">Halo</button>
         <button type="button" data-v="arcs" aria-pressed="false">Arcs</button>
+        <span class="nt-key">my references</span>
         <input class="nt-find" list="names" placeholder="Find a name" aria-label="Find a collaborator" autocomplete="off">
         <datalist id="names"></datalist>
       </div>
@@ -34,16 +35,16 @@
       <section class="nt-list" aria-label="Papers">
         <div class="nt-in">
           <div class="nt-head">
-            <div><h1>Collaborators</h1><span class="nt-n" aria-live="polite"></span></div>
+            <div><h1>Collaborators</h1><span class="nt-n" aria-live="polite"></span><p class="nt-role" hidden></p></div>
             <button type="button" class="nt-all" hidden>All papers</button>
             <button type="button" class="nt-down" aria-label="Back to the graph"></button>
           </div>
-          <div class="nt-clip"><div class="nt-roll"><ol></ol></div></div>
+          <div class="nt-clip"><div class="nt-roll"><div class="nt-refs"></div><ol></ol></div></div>
         </div>
       </section>
       </div>
       <div class="nt-space"></div>
     </main>
-    <script charset="utf-8" src="/js/collaboration.js?v=8"></script>
+    <script charset="utf-8" src="/js/collaboration.js?v=9"></script>
   </body>
 </html>

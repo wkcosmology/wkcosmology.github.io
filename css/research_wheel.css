@@ -1,5 +1,9 @@
 /* Hand-drawn wheel on /about/research.html. Extends the .galaxy_wheel rules in styles.css. */
-#kwwheel { --art: .30; width: min(800px, 100%, calc(100vh - 150px)); min-width: min(320px, 100%); }
+#kwwheel { --art: .30; width: max(240px, min(800px, 100%, calc(100vh - 110px))); width: max(240px, min(800px, 100%, calc(100dvh - 110px))); }
+/* the page is exactly one window high, with the wheel in the middle, so it does not scroll */
+body:has(#kwwheel) { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+body:has(#kwwheel) .page { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; padding: 20px; }
+body:has(#kwwheel) .galaxy_wheel_wrap { flex: 1; margin: 0; }
 /* faint cosmic web behind the wheel */
 body:has(#kwwheel) .page { position: relative; z-index: 1; background: none; }
 body:has(#kwwheel)::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .55;

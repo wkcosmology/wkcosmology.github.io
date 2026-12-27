@@ -2,11 +2,21 @@
 // Needs parse_pub_toml() from /js/publication.js.
 //
 // Same person, two spellings? Add  "Other spelling": "Name to show"  to SAME below.
+// My references are listed in REFERENCES below: they get a star in the graph and their role in the panel.
 // How close somebody is: see "strength s" below. [[first_author]] papers count 1, [[coauthor]] papers 1/4, new ones more.
 (async function () {
 if (!document.querySelector("#kwnet")) return;
 const ME = "Kai Wang";
 const SAME = { "K. Wang": ME, "H.J. Mo": "Houjun Mo", "H. J. Mo": "Houjun Mo", "Y. P. Jing": "Yipeng Jing", "V. Wild": "Vivienne Wild", "A. Saintonge": "Amélie Saintonge", "Carlton M. Baugh": "Carlton Baugh", "S. Cole": "Shaun Cole" };
+const REFERENCES = [
+    { name: "Houjun Mo", role: "PhD supervisor" },
+    { name: "Cheng Li", role: "PhD supervisor" },
+    { name: "Yingjie Peng", role: "Postdoc supervisor", at: "KIAA" },
+    { name: "Peder Norberg", role: "Postdoc supervisor", at: "Durham" },
+    { name: "Shaun Cole", role: "Collaborator" },
+    { name: "Carlton Baugh", role: "Collaborator" },
+    { name: "Joop Schaye", role: "Collaborator" },
+];
 const COLORS = ["#70a3eb", "#ebc270", "#70ebe7", "#eb8f70", "#c79be8", "#9fd68a"], PLAIN = "#a9b4c4";
 const NS = "http://www.w3.org/2000/svg", page = document.querySelector("#kwnet"), $ = (s) => page.querySelector(s);
 const get = (u) => fetch(u).then((r) => (r.ok ? r.text() : ""), () => "");
@@ -50,6 +60,8 @@ let groups = P.map((p) => new Set([p]));
     groups.forEach((g, i) => g.forEach((p) => { p.g = i; p.color = g.length > 3 && COLORS[i] || PLAIN; }));
 }
 
+REFERENCES.forEach((q) => { if (people.has(q.name)) people.get(q.name).ref = q; });
+
 // ---- drawing helpers -----------------------------------------------------------------------------
 let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647), jit = (a) => (rnd() - .5) * 2 * a;
 const S = (tag, at, text) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (text) e.textContent = text; return e; };
@@ -60,6 +72,9 @@ function blob(r, w) { // a circle drawn by hand
     let d = ""; for (let i = 0; i < n; i++) { const a = q[i], b = q[(i + 1) % n], m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; d += (i ? "" : `M${((q[n - 1][0] + a[0]) / 2).toFixed(1)} ${((q[n - 1][1] + a[1]) / 2).toFixed(1)}`) + `Q${a[0].toFixed(1)} ${a[1].toFixed(1)} ${m[0].toFixed(1)} ${m[1].toFixed(1)}`; }
     return d + "Z";
 }
+function star(r) { // a star drawn by hand
+    return Array.from({ length: 10 }, (_, i) => { const a = i * Math.PI / 5 - Math.PI / 2, d = (i % 2 ? r * .5 : r) * (1 + jit(.05)); return `${i ? "L" : "M"}${(Math.cos(a) * d).toFixed(1)} ${(Math.sin(a) * d).toFixed(1)}`; }).join("") + "Z";
+}
 function strand(a, b, bend) { // a line drawn by hand
     const dx = b.x - a.x, dy = b.y - a.y, k = bend ?? jit(.13), c = [a.x + dx * .33 - dy * k + jit(3), a.y + dy * .33 + dx * k + jit(3), a.x + dx * .67 - dy * k * .8 + jit(3), a.y + dy * .67 + dx * k * .8 + jit(3)];
     return `M${a.x.toFixed(1)} ${a.y.toFixed(1)}C${c.map((v) => v.toFixed(1)).join(" ")} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
@@ -68,15 +83,16 @@ const size = (p) => p.big ? 3 + p.s * 1.5 : 1.9 + Math.min(p.n, 6) * .3, font = 
 const along = (v, s) => { const x = Math.min(s, v.length - 1.001), i = Math.floor(x); return v[i] + (v[i + 1] - v[i]) * (x - i); };
 const strong = (s) => along([.3, .62, .82, .94, 1, 1], s); // opacity
 function node(p, r, label) {
-    const g = S("g", { class: "nd" + (p.big ? "" : " dot quiet"), style: `--o:${strong(p.s)}`, transform: `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`, role: "button", tabindex: p.big ? 0 : -1, "aria-label": `${p.id}, ${p.n} ${p.n > 1 ? "papers" : "paper"}` });
-    g.append(S("circle", { r: Math.max(r + 3, view === "arcs" ? 6 : 8), class: "hit" }), S("circle", { r, fill: "#0d1117" }), S("path", { d: blob(r, r * .07), class: "c", fill: p.color, stroke: p.color }), S("path", { d: blob(r + 1.2, r * .1), class: "c2", stroke: p.color }), S("text", { "font-size": font(p), ...label }, p.id));
+    const g = S("g", { class: "nd" + (p.big ? "" : " dot quiet") + (p.ref ? " ref" : ""), style: `--o:${p.ref ? Math.max(.92, strong(p.s)) : strong(p.s)}`, transform: `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`, role: "button", tabindex: p.big ? 0 : -1, "aria-label": `${p.id}, ${p.n} ${p.n > 1 ? "papers" : "paper"}${p.ref ? ", reference" : ""}` });
+    if (p.ref) { const R = Math.max(r * 1.45, 7.5), d = star(R); g.append(S("circle", { r: R, class: "hit" }), S("path", { d, fill: "#0d1117" }), S("path", { d, class: "c", fill: p.color }), S("text", { "font-size": font(p), ...label }, p.id)); }
+    else g.append(S("circle", { r: Math.max(r + 3, view === "arcs" ? 6 : 8), class: "hit" }), S("circle", { r, fill: "#0d1117" }), S("path", { d: blob(r, r * .07), class: "c", fill: p.color, stroke: p.color }), S("path", { d: blob(r + 1.2, r * .1), class: "c2", stroke: p.color }), S("text", { "font-size": font(p), ...label }, p.id));
     g.onclick = () => show(p === chosen ? null : p); g.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); g.onclick(); } };
     p.el = g; return g;
 }
 function me(svg, x, y, r) { const g = S("g", { class: "me", transform: `translate(${x} ${y})` }); g.append(S("path", { d: blob(r, 1.4), fill: "#574623", stroke: "#ebc270", "stroke-width": 2.4 }), S("path", { d: blob(r + 2, 2), fill: "none", stroke: "#ebc270", opacity: .6 }), S("text", { "text-anchor": "middle", y: 5.5 }, "Kai")); svg.append(g); }
 const under = (p, r, W) => { const h = wide(p.id, font(p)) / 2 + 4, dx = Math.max(h - p.x, 0) || Math.min(W - h - p.x, 0); return { "text-anchor": "middle", x: dx, y: r + font(p) * .86 }; };
 function hideClashes(list, r) { // keep the names of the people with most papers where space is short
-    const few = map.clientWidth < 700, c = { x: map.clientWidth / 2, y: room / 2 }, kept = [[c.x - 20, c.y - 22, c.x + 20, c.y + 18]]; list.forEach((p) => { if (few && p.orbit > 2) return p.el.classList.add("quiet"); const w = wide(p.id, font(p)) / 2, b = [p.x - w, p.y + r(p), p.x + w, p.y + r(p) + font(p) * .9]; if (p.orbit && kept.some((k) => b[0] < k[2] && b[2] > k[0] && b[1] < k[3] && b[3] > k[1])) p.el.classList.add("quiet"); else kept.push(b); });
+    const few = map.clientWidth < 700, c = { x: map.clientWidth / 2, y: room / 2 }, kept = [[c.x - 20, c.y - 22, c.x + 20, c.y + 18]], first = (p) => (p.orbit ? (p.ref ? 1 : 2) : 0); [...list].sort((a, b) => first(a) - first(b)).forEach((p) => { if (few && p.orbit > 2 && !p.ref) return p.el.classList.add("quiet"); const w = wide(p.id, font(p)) / 2, b = [p.x - w, p.y + r(p), p.x + w, p.y + r(p) + font(p) * .9]; if (p.orbit && kept.some((k) => b[0] < k[2] && b[2] > k[0] && b[1] < k[3] && b[3] > k[1])) p.el.classList.add("quiet"); else kept.push(b); });
 }
 
 // a line from Kai to everyone on his first or corresponding-author papers, stronger with more of them
@@ -214,8 +230,16 @@ function row(p) {
     if (p.arxiv) { const a = H("a", "", "arXiv:" + p.arxiv); a.href = "https://arxiv.org/abs/" + p.arxiv; a.target = "_blank"; a.rel = "noopener"; jo.append(a); }
     return li;
 }
+// a small star for the panel and the note next to the view buttons
+const mini = () => { const v = S("svg", { class: "nt-star", viewBox: "-10 -10 20 20", "aria-hidden": "true" }); v.append(S("path", { d: star(8.6) })); return v; };
+{ // the references above the list of all papers, by role
+    const box = $(".nt-refs"), roles = [...new Set(REFERENCES.map((q) => q.role))]; box.append(H("p", "nt-rt", "References")); box.firstChild.prepend(mini()); $(".nt-key").prepend(mini());
+    roles.forEach((t) => { const l = H("p", ""), who = REFERENCES.filter((q) => q.role === t); l.append(H("span", "nt-rr", t + (who.length > 1 ? "s" : ""))); who.forEach((q, i) => { const w = H("span", "nm"), p = people.get(q.name), b = H(p ? "button" : "span", "", q.name); if (p) b.onclick = () => show(p); w.append(b, (q.at ? ` (${q.at})` : "") + (i < who.length - 1 ? "," : "")); l.append(w, " "); }); box.append(l); });
+}
 function show(p) {
     chosen = p; const list = papers.filter((q) => !p || p.papers.has(q)); $("h1").textContent = p ? p.id : "Collaborators"; $(".nt-n").textContent = p ? `${p.n} ${p.n > 1 ? "papers" : "paper"} together${p.L ? `, ${p.L} led by me` : ""}` : `${P.length} people, ${papers.length} papers`; $(".nt-all").hidden = !p;
+    const role = $(".nt-role"); role.hidden = !(p && p.ref); role.replaceChildren(); if (p && p.ref) role.append(mini(), `Reference: ${p.ref.role.startsWith("PhD") ? p.ref.role : p.ref.role.toLowerCase()}${p.ref.at ? " at " + p.ref.at : ""}`);
+    $(".nt-refs").hidden = !!p;
     const ol = H("ol"); list.forEach((q) => ol.append(row(q))); $("ol").replaceWith(ol); if (page.scrollTop > rise) page.scrollTop = rise; $(".nt-up").textContent = `${list.length} ${list.length > 1 ? "papers" : "paper"}`; mark(); layout(); if (p) go(rise);
 }
 // ---- one continuous scroll: the papers rise over the graph, then their list moves on --------------

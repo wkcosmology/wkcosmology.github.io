@@ -9,7 +9,7 @@
     <link rel="shortcut icon" type="image/png" href="/image/favicon.png">
     <script charset="utf-8" src="/js/sidebar.js?v=2"></script>
     <script charset="utf-8" src="/js/publication.js"></script>
-    <script charset="utf-8" src="/js/selected_publications.js"></script>
+    <script charset="utf-8" src="/js/selected_publications.js?v=3"></script>
     <style>
       /* All styling for this page. The papers themselves are in /about/selected.toml */
       body { display: block !important; }
@@ -17,6 +17,17 @@
       #kwpub .kwpub-main { margin: 20px 0 10px; font-size: 30px; line-height: 1.15; }
       #kwpub .kwpub-intro { margin: 0 0 28px; font-size: 18px; }
       #kwpub .kwpub-more { font-size: 18px; }
+
+      /* faint cosmic web behind the page */
+      #kwpub::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .34; background: url(/image/talks/background.webp) center/cover; }
+
+      /* Topic tags */
+      #kwpub .kwpub-tags { display: flex; flex-wrap: wrap; gap: 10px; min-height: 40px; margin: 0 0 24px; }
+      #kwpub .kwpub-tag { margin: 0; padding: 7px 16px; font: inherit; font-size: 17px; line-height: 1.4; color: var(--tag); background: transparent; border: 1px solid color-mix(in srgb, var(--tag) 45%, transparent); border-radius: 20px; cursor: pointer; }
+      #kwpub .kwpub-tag:hover { background: color-mix(in srgb, var(--tag) 14%, transparent); }
+      #kwpub .kwpub-tag[aria-pressed="true"] { color: #0d1117; background: var(--tag); border-color: var(--tag); }
+      #kwpub .kwpub-tag:focus-visible { outline: 2px solid var(--tag); outline-offset: 3px; }
+      #kwpub .kwpub-paper[hidden] { display: none; }
 
       #kwpub .kwpub-paper { display: block; margin: 0 0 24px; padding: 22px 26px 16px; background: var(--color-bg-surface, #141a22); border: 1px solid #2d394a; border-radius: 10px; }
       #kwpub .kwpub-top { display: flex; flex-direction: row; align-items: flex-start; gap: 28px; }
@@ -34,6 +45,8 @@
       @media (max-width: 760px) {
         #kwpub { padding: 28px 20px 40px; }
         #kwpub .kwpub-main { margin-top: 8px; font-size: 24px; }
+        #kwpub .kwpub-tags { gap: 8px; margin-bottom: 18px; }
+        #kwpub .kwpub-tag { padding: 7px 13px; font-size: 16px; }
         #kwpub .kwpub-paper { margin-bottom: 18px; padding: 16px 16px 10px; }
         #kwpub .kwpub-top { display: block; }
         #kwpub .kwpub-title { font-size: 20px; }
