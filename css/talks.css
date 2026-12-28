@@ -1,11 +1,15 @@
-/* Presentation page: hand-drawn world map with pins, list of talks below. With js/talks_map.js. */
+/* Presentation page: hand-drawn world map with pins; the list of talks rises over it as you scroll, as on the Collaboration page. With js/talks_map.js. */
 @font-face { font-family: "Patrick Hand"; src: url(/image/talks/patrick-hand.woff2) format("woff2"); font-display: swap; }
-#kwtalks { --pin: #ebc270; --hand: "Patrick Hand", var(--sans-serif-font); position: relative; z-index: 1; height: calc(100vh - var(--nav, 62px)); display: grid; grid-template-rows: auto minmax(0, 1fr); }
+#kwtalks { --pin: #ebc270; --hand: "Patrick Hand", var(--sans-serif-font); position: relative; z-index: 1; height: calc(100vh - var(--nav, 62px)); min-height: 300px; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; outline: 0; --page: min(1040px, calc(100% - 60px)); }
+#kwtalks::-webkit-scrollbar { display: none; }
 @supports (height: 100svh) { #kwtalks { height: calc(100svh - var(--nav, 62px)); } }
 #kwtalks * { box-sizing: border-box; }
 #kwtalks::before { content: ""; position: fixed; inset: 0; z-index: -1; opacity: .4; background: url(/image/talks/background.webp) center/cover; }
 
-#kwtalks .tk-map { position: relative; margin: 6px auto 0; aspect-ratio: 1440/559; width: min(100vw, calc(54vh*1440/559)); }
+#kwtalks .tk-stage { position: sticky; top: 0; height: 100%; overflow: hidden; }
+#kwtalks .tk-view { height: 100%; display: flex; align-items: center; overflow: auto hidden; overscroll-behavior-x: contain; scrollbar-width: none; }
+#kwtalks .tk-view::-webkit-scrollbar { display: none; }
+#kwtalks .tk-map { --w: min(100vw, calc((100vh - var(--nav, 62px) - 96px)*1440/559)); position: relative; flex: none; margin: 0 auto; top: -14px; aspect-ratio: 1440/559; width: var(--w); will-change: transform; }
 #kwtalks .tk-land { position: absolute; inset: 0; background: url(/image/talks/world.svg?v=2) 0 0/100% 100%;
     --fx: linear-gradient(90deg, transparent, #000 3%, #000 96%, transparent); --fy: linear-gradient(transparent, #000 7%, #000 88%, transparent);
     -webkit-mask-image: var(--fx), var(--fy); -webkit-mask-composite: source-in; mask-image: var(--fx), var(--fy); mask-composite: intersect; }
@@ -29,20 +33,28 @@
 #kwtalks .tk-pin:hover .tk-tip, #kwtalks .tk-pin:focus-visible .tk-tip { opacity: 1; }
 #kwtalks .tk-pin[aria-pressed=true] .tk-tip { opacity: 0; }
 
-#kwtalks .tk-list { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #3a4a63 transparent; border-top: 1px solid rgba(143,180,234,.25); background: rgba(13,17,23,.72); }
-#kwtalks .tk-inner { width: min(900px, 100%); margin: 0 auto; padding: 0 22px 40px; }
-#kwtalks .tk-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 11px 0 10px; background: linear-gradient(#0e131a 82%, transparent); }
-#kwtalks .tk-head h1 { display: inline; margin: 0; padding: 0; border: 0; font-family: var(--hand); font-weight: 400; font-size: 27px; line-height: 1.15; color: #f3ede3; text-align: left; }
-#kwtalks .tk-count { margin-left: 10px; font-family: var(--hand); font-size: 18px; color: #9fb0c8; white-space: nowrap; }
-#kwtalks .tk-all { flex: none; padding: 5px 16px 6px; border: 1.8px solid var(--pin); border-radius: 15px 11px 16px 10px/11px 16px 10px 15px; background: rgba(87,70,35,.35); color: #ffe9bd; font-family: var(--hand); font-size: 19px; line-height: 1.2; transition: background .2s, color .2s; }
+#kwtalks .tk-list { position: absolute; left: 0; right: 0; bottom: 0; height: 66.667%; z-index: 5; overflow: hidden; border-top: 1.6px solid rgba(235,194,112,.6); border-radius: 18px 14px 0 0/14px 18px 0 0; background: #0e131a; box-shadow: 0 -14px 40px rgba(0,0,0,.55); transform: translateY(calc(100% + 24px)); will-change: transform; }
+#kwtalks .tk-inner { height: 100%; display: flex; flex-direction: column; }
+#kwtalks .tk-clip { flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #3a4a63 transparent; }
+#kwtalks .tk-roll { width: var(--page); min-height: calc(100% + 1px); margin: 0 auto; padding-bottom: 36px; }
+#kwtalks .tk-up, #kwtalks .tk-down { border: 1.8px solid var(--pin); border-radius: 15px 11px 16px 10px/11px 16px 10px 15px; background: #1d1a14; color: #ffe9bd; font-family: var(--hand); font-size: 16px; line-height: 1.25; padding: 3px 16px 4px; }
+#kwtalks .tk-up { position: absolute; left: 50%; bottom: 9px; transform: translateX(-50%); z-index: 4; }
+#kwtalks .tk-up::after, #kwtalks .tk-down::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 9px; border: solid currentColor; border-width: 1.8px 0 0 1.8px; transform: translateY(2px) rotate(45deg); }
+#kwtalks .tk-down { flex: none; padding: 3px 12px 4px; } #kwtalks .tk-down::before { margin: 0; transform: translateY(-2px) rotate(225deg); }
+#kwtalks .tk-up:focus-visible, #kwtalks .tk-down:focus-visible { outline: 2px solid #f3ede3; outline-offset: 2px; }
+#kwtalks .tk-head { width: var(--page); margin: 0 auto; flex: none; display: flex; align-items: center; gap: 14px; padding: 10px 0; }
+#kwtalks .tk-head div { flex: 1; min-width: 0; }
+#kwtalks .tk-head h1 { display: inline; margin: 0; padding: 0; border: 0; font-family: var(--hand); font-weight: 400; font-size: 24px; line-height: 1.15; color: #f3ede3; text-align: left; }
+#kwtalks .tk-count { margin-left: 10px; font-family: var(--hand); font-size: 17px; color: #9fb0c8; white-space: nowrap; }
+#kwtalks .tk-all { flex: none; padding: 2px 13px 3px; border: 1.8px solid var(--pin); border-radius: 15px 11px 16px 10px/11px 16px 10px 15px; background: rgba(87,70,35,.35); color: #ffe9bd; font-family: var(--hand); font-size: 16px; line-height: 1.25; transition: background .2s, color .2s; }
 #kwtalks .tk-all:hover { background: rgba(134,103,39,.75); }
 #kwtalks .tk-all:focus-visible { outline: 2px solid #f3ede3; outline-offset: 2px; }
-#kwtalks .tk-all[aria-pressed=true] { background: var(--pin); color: #1a1508; }
+#kwtalks [hidden] { display: none !important; }
 #kwtalks ol { list-style: none; margin: 0; padding: 0; animation: tk-in .35s ease; }
 @keyframes tk-in { from { opacity: 0; transform: translateY(8px); } }
-#kwtalks li { display: grid; grid-template-columns: 108px minmax(0, 1fr) auto; gap: 3px 18px; margin: 0; padding: 12px 0; border-top: 1px solid rgba(143,180,234,.16); font-size: 17px; line-height: 1.35; }
+#kwtalks li { display: grid; grid-template-columns: 108px minmax(0, 1fr) auto; gap: 3px 18px; margin: 0; padding: 12px 0; border-top: 1px solid rgba(143,180,234,.16); font-size: var(--text-size, 17px); line-height: 1.35; }
 #kwtalks li:first-child { border-top: 0; padding-top: 4px; }
-#kwtalks li p { margin: 0; padding: 0; text-align: left; font-size: 17px; line-height: 1.35; }
+#kwtalks li p { margin: 0; padding: 0; text-align: left; font-size: var(--text-size, 17px); line-height: 1.35; }
 #kwtalks .tk-date { font-size: 15px; color: #9fb0c8; padding-top: 1px; }
 #kwtalks .tk-title { color: #f3ede3; }
 #kwtalks .tk-where { grid-column: 2; font-size: 15px; color: #9fb0c8; }
@@ -51,15 +63,13 @@
 #kwtalks .tk-links a { color: var(--color-link); font-size: 16px; }
 
 @media (max-width: 640px) {
-    #kwtalks .tk-map { margin-top: 20px; }
+    #kwtalks .tk-map { --w: max(100vw, min(200vw, calc((100vh - var(--nav, 62px))*.44*1440/559))); } /* larger than the screen: swipe sideways, as on the Collaboration page */
     #kwtalks .tk-pin { width: 28px; height: 36px; margin: -35px 0 0 -14px; }
     #kwtalks .tk-pin::after { content: ""; position: absolute; inset: -4px; }
-    #kwtalks .tk-inner { padding: 0 16px 36px; }
-    #kwtalks .tk-head h1 { font-size: 23px; }
+    #kwtalks { --page: calc(100% - 24px); }
+    #kwtalks .tk-head h1 { font-size: 22px; }
     #kwtalks li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
     #kwtalks .tk-where, #kwtalks .tk-links { grid-column: 1; grid-row: auto; }
     #kwtalks .tk-links { order: 1; }
 }
-/* short windows: the page scrolls as a whole */
-@media (max-height: 520px) { #kwtalks { height: auto; display: block; } #kwtalks .tk-list { overflow: visible; } #kwtalks .tk-map { width: min(100vw, calc(80vh*1440/559)); } }
 @media (prefers-reduced-motion: reduce) { #kwtalks *, #kwtalks ol { transition: none !important; animation: none !important; } }

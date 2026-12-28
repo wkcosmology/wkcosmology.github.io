@@ -15,8 +15,8 @@
       body { display: block !important; }
       #kwpub { display: block !important; box-sizing: border-box; width: 100%; max-width: 900px; margin: 0 auto; padding: 40px 50px 60px; text-align: left; line-height: 1.5; }
       #kwpub .kwpub-main { margin: 20px 0 10px; font-size: 30px; line-height: 1.15; }
-      #kwpub .kwpub-intro { margin: 0 0 28px; font-size: 18px; }
-      #kwpub .kwpub-more { font-size: 18px; }
+      #kwpub .kwpub-intro { margin: 0 0 28px; font-size: var(--text-size, 17px); }
+      #kwpub .kwpub-more { font-size: var(--text-size, 17px); }
 
       /* faint cosmic web behind the page */
       #kwpub::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .34; background: url(/image/talks/background.webp) center/cover; }
@@ -35,11 +35,11 @@
       #kwpub .kwpub-fig { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; margin: 0; }
       #kwpub .kwpub-head { display: block; flex: 1 1 0; min-width: 0; padding-top: 14px; }
       #kwpub .kwpub-nofig .kwpub-head { padding-top: 0; }
-      #kwpub .kwpub-theme { font-size: 18px; font-weight: 700; }
+      #kwpub .kwpub-theme { font-size: var(--text-size, 17px); font-weight: 700; }
       #kwpub .kwpub-title { margin: 10px 0; font-size: 22px; line-height: 1.35; }
-      #kwpub .kwpub-venue { font-size: 17px; color: var(--color-text-muted, #9ca3af); }
+      #kwpub .kwpub-venue { font-size: var(--text-size, 17px); color: var(--color-text-muted, #9ca3af); }
       #kwpub .kwpub-points { display: block; margin: 14px 0 0; padding: 0 0 0 20px; list-style: disc; }
-      #kwpub .kwpub-points li { display: list-item; margin: 0 0 6px; padding: 0; font-size: 17px; line-height: 1.45; text-align: left; }
+      #kwpub .kwpub-points li { display: list-item; margin: 0 0 6px; padding: 0; font-size: var(--text-size, 17px); line-height: 1.45; text-align: left; }
       #kwpub sub, #kwpub sup { line-height: 0; }
 
       @media (max-width: 760px) {
@@ -50,8 +50,6 @@
         #kwpub .kwpub-paper { margin-bottom: 18px; padding: 16px 16px 10px; }
         #kwpub .kwpub-top { display: block; }
         #kwpub .kwpub-title { font-size: 20px; }
-        #kwpub .kwpub-theme, #kwpub .kwpub-venue { font-size: 16px; }
-        #kwpub .kwpub-intro, #kwpub .kwpub-points li, #kwpub .kwpub-more { font-size: 16px; }
       }
       /* Highlighted results in the bullets */
       #kwpub .kwpub-points strong { color: var(--color-link, #e3a857); font-weight: 700; }

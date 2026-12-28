@@ -50,7 +50,7 @@
     -webkit-mask-image: linear-gradient(transparent, #000 22px); mask-image: linear-gradient(transparent, #000 22px); }
 #kwhero .kw-intro { width: min(880px, calc(100vw - 44px)); margin: 0 auto; padding: calc(3.4vh - 4px) 0 30px; opacity: var(--q); pointer-events: auto;
     transform: translateY(calc((1 - var(--q))*56px - var(--y))); }
-#kwhero .kw-intro p, #kwhero .kw-intro a, #kwhero .kw-intro em { font-size: clamp(16px, 2.3vh, 21px); line-height: 1.55; }
+#kwhero .kw-intro p, #kwhero .kw-intro a, #kwhero .kw-intro em { font-size: var(--text-size, 17px); line-height: 1.55; }
 #kwhero .kw-intro p { margin: 0 0 .85em; padding: 0; color: #e4e6ea; text-align: left; text-shadow: 0 0 12px rgba(13,17,23,.9); }
 #kwhero .kw-intro em { color: #fff; }
 #kwhero .kw-intro .kw-foot { font-size: 14px; color: var(--color-text-muted); margin-top: 1.6em; }

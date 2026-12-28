@@ -1303,3 +1303,14 @@ ul.paper_list, ol.paper_list, .paper_list {
 ::view-transition-new(topnav) { animation: none; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.15s; }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+/* One size for ordinary text on every page. Change it here. */
+:root { --text-size: 17px; }
+@media (max-width: 760px) { :root { --text-size: 16px; } }
+.publication,
+.author,
+div.research_intro,
+.research_intro li > a,
+.research_block > .research_intro ul > li,
+.research_block > .research_intro p { font-size: var(--text-size); }
+.journal { font-size: 15px; }

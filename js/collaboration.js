@@ -9,13 +9,13 @@ if (!document.querySelector("#kwnet")) return;
 const ME = "Kai Wang";
 const SAME = { "K. Wang": ME, "H.J. Mo": "Houjun Mo", "H. J. Mo": "Houjun Mo", "Y. P. Jing": "Yipeng Jing", "V. Wild": "Vivienne Wild", "A. Saintonge": "Amélie Saintonge", "Carlton M. Baugh": "Carlton Baugh", "S. Cole": "Shaun Cole" };
 const REFERENCES = [
-    { name: "Houjun Mo", role: "PhD supervisor" },
-    { name: "Cheng Li", role: "PhD supervisor" },
+    { name: "Houjun Mo", role: "PhD supervisor", at: "UMass Amherst" },
+    { name: "Cheng Li", role: "PhD supervisor", at: "Tsinghua" },
     { name: "Yingjie Peng", role: "Postdoc supervisor", at: "KIAA" },
     { name: "Peder Norberg", role: "Postdoc supervisor", at: "Durham" },
-    { name: "Shaun Cole", role: "Collaborator" },
-    { name: "Carlton Baugh", role: "Collaborator" },
-    { name: "Joop Schaye", role: "Collaborator" },
+    { name: "Shaun Cole", role: "Collaborator", at: "Durham" },
+    { name: "Carlton Baugh", role: "Collaborator", at: "Durham" },
+    { name: "Joop Schaye", role: "Collaborator", at: "Leiden" },
 ];
 const COLORS = ["#70a3eb", "#ebc270", "#70ebe7", "#eb8f70", "#c79be8", "#9fd68a"], PLAIN = "#a9b4c4";
 const NS = "http://www.w3.org/2000/svg", page = document.querySelector("#kwnet"), $ = (s) => page.querySelector(s);
@@ -234,41 +234,48 @@ function row(p) {
 const mini = () => { const v = S("svg", { class: "nt-star", viewBox: "-10 -10 20 20", "aria-hidden": "true" }); v.append(S("path", { d: star(8.6) })); return v; };
 { // the references above the list of all papers, by role
     const box = $(".nt-refs"), roles = [...new Set(REFERENCES.map((q) => q.role))]; box.append(H("p", "nt-rt", "References")); box.firstChild.prepend(mini()); $(".nt-key").prepend(mini());
-    roles.forEach((t) => { const l = H("p", ""), who = REFERENCES.filter((q) => q.role === t); l.append(H("span", "nt-rr", t + (who.length > 1 ? "s" : ""))); who.forEach((q, i) => { const w = H("span", "nm"), p = people.get(q.name), b = H(p ? "button" : "span", "", q.name); if (p) b.onclick = () => show(p); w.append(b, (q.at ? ` (${q.at})` : "") + (i < who.length - 1 ? "," : "")); l.append(w, " "); }); box.append(l); });
+    roles.forEach((t) => { const l = H("p", ""), who = REFERENCES.filter((q) => q.role === t); l.append(H("span", "nt-rr", t + (who.length > 1 ? "s" : ""))); who.forEach((q, i) => { const w = H("span", "nm"), p = people.get(q.name), b = H(p ? "button" : "span", "", q.name); if (p) b.onclick = () => show(p); w.append(b); if (q.at) w.append(H("span", "nt-at", ` (${q.at})`)); if (i < who.length - 1) w.append(","); l.append(w, " "); }); box.append(l); });
 }
 function show(p) {
     chosen = p; const list = papers.filter((q) => !p || p.papers.has(q)); $("h1").textContent = p ? p.id : "Collaborators"; $(".nt-n").textContent = p ? `${p.n} ${p.n > 1 ? "papers" : "paper"} together${p.L ? `, ${p.L} led by me` : ""}` : `${P.length} people, ${papers.length} papers`; $(".nt-all").hidden = !p;
     const role = $(".nt-role"); role.hidden = !(p && p.ref); role.replaceChildren(); if (p && p.ref) role.append(mini(), `Reference: ${p.ref.role.startsWith("PhD") ? p.ref.role : p.ref.role.toLowerCase()}${p.ref.at ? " at " + p.ref.at : ""}`);
     $(".nt-refs").hidden = !!p;
-    const ol = H("ol"); list.forEach((q) => ol.append(row(q))); $("ol").replaceWith(ol); if (page.scrollTop > rise) page.scrollTop = rise; $(".nt-up").textContent = `${list.length} ${list.length > 1 ? "papers" : "paper"}`; mark(); layout(); if (p) go(rise);
+    const ol = H("ol"); list.forEach((q) => ol.append(row(q))); $("ol").replaceWith(ol); $(".nt-clip").scrollTop = 0; $(".nt-up").textContent = `${list.length} ${list.length > 1 ? "papers" : "paper"}`; mark(); layout(); if (p) go(rise);
 }
-// ---- one continuous scroll: the papers rise over the graph, then their list moves on --------------
-// #kwnet scrolls by itself (mouse, trackpad, touch); everything below only follows its position.
+// ---- two scrolls: over the graph, and over the papers ----------------------------------------------
+// Over the graph, scrolling down brings the papers up and scrolling up hides them (#kwnet scrolls, and
+// everything below follows its position). Over the papers, only their list scrolls: it never hides them.
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 let rise = 1, pan = 0, goal = 0, tick = 0, faded = "";
-function layout() { // the scroll length is the height of the panel plus what does not fit of the list
-    rise = sheet.offsetHeight || 1; $(".nt-space").style.height = rise + Math.max(0, $(".nt-roll").offsetHeight - $(".nt-clip").clientHeight) + "px"; aim();
+function layout() { // the scroll length of #kwnet is the height of the panel
+    const up = rise > 1 && page.scrollTop >= rise - 1; rise = sheet.offsetHeight || 1; $(".nt-space").style.height = rise + "px"; if (up) page.scrollTop = rise; aim();
 }
 function aim() { // where the graph moves to, so that the chosen person (or Kai) stays in sight above the panel
     const free = map.clientHeight - rise, at = view === "arcs" ? (room - 128) - free + 112 : (chosen ? chosen.y : room / 2) - free / 2 + 8; goal = Math.min(0, -at); follow();
 }
 function follow() { if (!tick) tick = requestAnimationFrame(place); }
 function place() {
-    tick = 0; const y = Math.max(0, page.scrollTop), t = Math.min(1, y / rise), was = t < .02;
+    tick = 0; const y = Math.max(0, page.scrollTop), t = y >= rise - 1 ? 1 : y / rise, was = t < .02;
     pan = was || still.matches || Math.abs(goal - pan) < .3 ? goal : pan + (goal - pan) * .16; if (pan !== goal) follow();
-    sheet.style.transform = `translate3d(0,${(rise + 24) * (1 - t)}px,0)`; $(".nt-roll").style.transform = `translate3d(0,${-Math.max(0, y - rise)}px,0)`;
+    sheet.style.transform = `translate3d(0,${(rise + 24) * (1 - t)}px,0)`;
     if (map.firstChild) map.firstChild.style.transform = `translate3d(0,${pan * t}px,0)`;
     const fade = `0 ${Math.round(26 * Math.min(1, t * 2)) - 26}px`; if (fade !== faded) { faded = fade; map.style.webkitMaskPosition = map.style.maskPosition = fade; } const up = $(".nt-up"); up.style.opacity = Math.max(0, 1 - t * 4); up.style.pointerEvents = t > .2 ? "none" : "";
     if (sheet.inert !== was) { sheet.inert = was; page.classList.toggle("open", !was); up.setAttribute("aria-expanded", !was); }
 }
 function go(y) { page.scrollTo({ top: y, behavior: still.matches ? "auto" : "smooth" }); }
-page.addEventListener("scroll", follow, { passive: true }); sheet.inert = true;
-// tabbing to a link further down, or finding text on the page, moves the clipped list: hand that over to the scroll
-$(".nt-clip").addEventListener("scroll", (e) => { const d = e.target.scrollTop; if (d) { e.target.scrollTop = 0; page.scrollTop = Math.max(page.scrollTop, rise) + d; } });
+sheet.inert = true;
+// a scroll over the graph that stops halfway is finished in its direction
+let last = 0, way = 1, held = false, idle = 0;
+function settle() { clearTimeout(idle); idle = setTimeout(() => { const y = page.scrollTop; if (!held && y > 1 && y < rise - 1) go(way > 0 ? rise : 0); }, 130); }
+page.addEventListener("scroll", () => { const y = page.scrollTop; if (y !== last) way = y - last; last = y; follow(); settle(); }, { passive: true });
+page.addEventListener("touchstart", () => { held = true; }, { passive: true });
+["touchend", "touchcancel"].forEach((n) => page.addEventListener(n, () => { held = false; settle(); }, { passive: true }));
+// the wheel over the papers: the list takes it, also from the panel's title bar
+sheet.addEventListener("wheel", (e) => { if (e.ctrlKey) return; const list = $(".nt-clip"), open = page.scrollTop >= rise - 1; if (open && list.contains(e.target)) return; e.preventDefault(); if (open) list.scrollTop += e.deltaY * (e.deltaMode ? 30 : 1); }, { passive: false });
 document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") return go(0);
     const a = document.activeElement; if (e.altKey || e.ctrlKey || e.metaKey || (a && a !== document.body && a !== page)) return;
-    const by = { ArrowDown: 90, ArrowUp: -90, PageDown: rise * .9, PageUp: -rise * .9, " ": (e.shiftKey ? -.9 : .9) * rise, Home: -1e6, End: 1e6 }[e.key]; if (by) { e.preventDefault(); page.scrollBy({ top: by, behavior: still.matches ? "auto" : "smooth" }); }
+    const by = { ArrowDown: 90, ArrowUp: -90, PageDown: rise * .9, PageUp: -rise * .9, " ": (e.shiftKey ? -.9 : .9) * rise, Home: -1e6, End: 1e6 }[e.key]; if (!by) return; e.preventDefault(); if (page.scrollTop >= rise - 1) $(".nt-clip").scrollBy({ top: by, behavior: still.matches ? "auto" : "smooth" }); else if (by > 0) go(rise);
 });
 $(".nt-up").onclick = () => go(rise);
 $(".nt-down").onclick = () => go(0);

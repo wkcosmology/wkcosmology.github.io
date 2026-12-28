@@ -1,7 +1,7 @@
 /* Collaboration page: hand-drawn network, joint papers below. With js/collaboration.js. */
 @font-face{font-family:"Patrick Hand";src:url(/image/talks/patrick-hand.woff2) format("woff2")}
-#kwnet{--hand:"Patrick Hand",cursive;--amber:#ebc270;position:relative;z-index:1;height:calc(100vh - var(--nav, 62px));min-height:320px;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#3a4a63 transparent;color:#f3ede3;font:17px/1.4 var(--sans-serif-font),sans-serif;text-align:left;--page:min(1040px,calc(100% - 60px))}
-#kwnet *{box-sizing:border-box}
+#kwnet{--hand:"Patrick Hand",cursive;--amber:#ebc270;position:relative;z-index:1;height:calc(100vh - var(--nav, 62px));min-height:320px;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;color:#f3ede3;font:17px/1.4 var(--sans-serif-font),sans-serif;text-align:left;--page:min(1040px,calc(100% - 60px))}
+#kwnet *{box-sizing:border-box}#kwnet::-webkit-scrollbar{display:none}
 #kwnet .nt-stage{position:sticky;top:0;height:100%;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr)}
 #kwnet::before{content:"";position:fixed;inset:0;z-index:-1;opacity:.3;background:url(/image/talks/background.webp) center/cover}
 #kwnet button,#kwnet input{font:inherit;color:inherit}
@@ -35,9 +35,9 @@
 #kwnet .nt-up{position:absolute;left:50%;bottom:9px;transform:translateX(-50%);z-index:2}
 #kwnet .nt-up::after,#kwnet .nt-down::before{content:"";display:inline-block;width:7px;height:7px;margin-left:9px;border:solid currentColor;border-width:1.8px 0 0 1.8px;transform:translateY(2px) rotate(45deg)}
 #kwnet .nt-down{flex:none;padding:3px 12px 4px}#kwnet .nt-down::before{margin:0;transform:translateY(-2px) rotate(225deg)}
-#kwnet .nt-in{width:var(--page);height:100%;margin:0 auto;display:flex;flex-direction:column}
-#kwnet .nt-clip{flex:1;min-height:0;overflow:hidden}#kwnet .nt-roll{padding-bottom:36px;will-change:transform}
-#kwnet .nt-head{flex:none;display:flex;align-items:center;gap:14px;padding:10px 0}
+#kwnet .nt-in{width:100%;height:100%;display:flex;flex-direction:column}
+#kwnet .nt-clip{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#3a4a63 transparent}#kwnet .nt-roll{width:var(--page);min-height:calc(100% + 1px);margin:0 auto;padding-bottom:36px}
+#kwnet .nt-head{width:var(--page);margin:0 auto;flex:none;display:flex;align-items:center;gap:14px;padding:10px 0}
 #kwnet .nt-head div{flex:1;min-width:0}
 #kwnet h1{display:inline;margin:0;padding:0;border:0;color:#f3ede3;text-align:left;font:400 24px/1.15 var(--hand)}
 #kwnet .nt-n{margin-left:10px;font:17px var(--hand);color:#9fb0c8;white-space:nowrap}
@@ -47,7 +47,7 @@
 #kwnet ol{text-align:left;list-style:none;margin:0;padding:0;animation:nt-in .3s ease}
 @keyframes nt-in{from{opacity:0;transform:translateY(7px)}}
 #kwnet li{padding:11px 0;border-top:1px solid rgba(143,180,234,.16)}#kwnet li:first-child{border:0;padding-top:4px}
-#kwnet li p{margin:0;padding:0;text-align:left;font-size:17px;line-height:1.4;color:#f3ede3}#kwnet li .au,#kwnet li .jo{font-size:15px;color:#9fb0c8}
+#kwnet li p{margin:0;padding:0;text-align:left;font-size:var(--text-size, 17px);line-height:1.4;color:#f3ede3}#kwnet li .au,#kwnet li .jo{font-size:15px;color:#9fb0c8}
 #kwnet .au button{border:0;background:none;padding:0;cursor:pointer;color:inherit;font-size:15px}#kwnet .au button:hover{color:#f3ede3;text-decoration:underline}
 #kwnet .au .hl{color:#ffb49f}#kwnet .au b{font-weight:400;color:#f3ede3}
 #kwnet .nm,#kwnet h1{white-space:nowrap}
@@ -58,9 +58,10 @@
 #kwnet .pick .nt-key{margin:0 0 0 10px;color:#d5dbe6;white-space:nowrap}
 #kwnet .nt-head .nt-role{margin:1px 0 0;padding:0;font:17px/1.3 var(--hand);color:#ffe9bd;text-align:left}
 #kwnet .nt-refs{margin:0 0 6px;padding:2px 0 12px;border-bottom:1px solid rgba(143,180,234,.16);text-align:left}
-#kwnet .nt-refs p{margin:0;padding:1px 0;font-size:16px;line-height:1.45;color:#f3ede3;text-align:left}#kwnet .nt-refs .nt-rt{font:19px/1.4 var(--hand);color:#ffe9bd}
+#kwnet .nt-refs p{margin:0;padding:1px 0;font-size:var(--text-size, 17px);line-height:1.45;color:#f3ede3;text-align:left}#kwnet .nt-refs .nt-rt{font:19px/1.4 var(--hand);color:#ffe9bd}
 #kwnet .nt-rr{display:inline-block;min-width:172px;color:#9fb0c8}
 #kwnet .nt-refs button{border:0;background:none;padding:0;cursor:pointer;color:#f3ede3}#kwnet .nt-refs button:hover{text-decoration:underline}
+#kwnet .nt-at{color:#8593ab}
 #kwnet [hidden]{display:none!important}
 @media(max-width:640px){#kwnet .pick .nt-key{margin-left:4px;font-size:15px}#kwnet .nt-rr{display:block;min-width:0;font-size:15px}#kwnet{--page:calc(100% - 24px)}#kwnet .pick{gap:6px}#kwnet .nt-find{flex:1 0 100%;margin:2px 0 0}#kwnet .nt-head{gap:6px 10px}#kwnet h1{font-size:22px}#kwnet .nt-n{display:block;margin:0;font-size:16px}}
 @media(max-height:480px){#kwnet .nt-find{flex:none;width:150px;margin:0 0 0 auto}}

@@ -20,8 +20,9 @@ const PIN_GAP = 33; // pins closer than this many pixels are merged into one
 (function () {
     const page = document.getElementById("kwtalks");
     if (!page) return;
-    const map = page.querySelector(".tk-map"), list = page.querySelector(".tk-list");
+    const map = page.querySelector(".tk-map"), sheet = page.querySelector(".tk-list");
     const count = page.querySelector(".tk-count"), all = page.querySelector(".tk-all");
+    const $ = (q) => page.querySelector(q), view = $(".tk-view"), clip = $(".tk-clip"), up = $(".tk-up");
     const header = document.querySelector("header.topnav");
     let talks = [], pins = [], chosen = { kind: "all" };
 
@@ -78,6 +79,7 @@ const PIN_GAP = 33; // pins closer than this many pixels are merged into one
             b.addEventListener("click", () => {
                 const again = b.getAttribute("aria-pressed") === "true";
                 show(again ? { kind: "all" } : { kind: "pin", key: p.talks[0].order });
+                if (!again) { centre(p.x, true); go(rise); }
             });
             p.button = b; map.appendChild(b);
         });
@@ -107,12 +109,74 @@ const PIN_GAP = 33; // pins closer than this many pixels are merged into one
         const old = page.querySelector("ol"); old.replaceWith(old.cloneNode(false)); // restarts the fade-in
         const fresh = page.querySelector("ol");
         group.forEach((t) => fresh.appendChild(row(t)));
-        list.scrollTop = 0;
+        up.textContent = group.length + (group.length === 1 ? " talk" : " talks");
+        spot = pin ? pin.y : null;
+        clip.scrollTop = 0;
         pins.forEach((p) => p.button.setAttribute("aria-pressed", p === pin));
-        all.setAttribute("aria-pressed", !pin);
+        all.hidden = !pin;
         const on = new Set(pin ? group.map((t) => t.spot) : []);
         map.querySelectorAll(".tk-dot").forEach((d) => d.classList.toggle("on", on.has(d.dataset.place)));
+        measure();
     }
+
+    // ---- two scrolls, as on the Collaboration page: over the map, and over the talks -----------------
+    // Over the map, scrolling down brings the talks up and scrolling up hides them (#kwtalks scrolls, and
+    // everything here follows its position). Over the talks, only their list scrolls: it never hides them.
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    let rise = 1, pan = 0, goal = 0, tick = 0, spot = null;
+    function measure() { // the scroll length of #kwtalks is the height of the panel
+        const wasUp = rise > 1 && page.scrollTop >= rise - 1;
+        rise = sheet.offsetHeight || 1;
+        $(".tk-space").style.height = rise + "px";
+        if (wasUp) page.scrollTop = rise;
+        const ys = pins.map((p) => p.y), mid = spot !== null ? spot : ys.length ? (Math.min(...ys) + Math.max(...ys)) / 2 : 0.35;
+        const h = map.offsetHeight, free = view.clientHeight - rise; // the map moves up so that the pins stay in sight above the panel
+        goal = Math.min(0, free / 2 + 16 - (map.offsetTop + mid * h));
+        follow();
+    }
+    function follow() { if (!tick) tick = requestAnimationFrame(place); }
+    function place() {
+        tick = 0;
+        const y = Math.max(0, page.scrollTop), t = y >= rise - 1 ? 1 : y / rise, shut = t < 0.02;
+        pan = shut || still.matches || Math.abs(goal - pan) < 0.3 ? goal : pan + (goal - pan) * 0.16;
+        if (pan !== goal) follow();
+        sheet.style.transform = `translate3d(0,${(rise + 24) * (1 - t)}px,0)`;
+        map.style.transform = `translate3d(0,${pan * t}px,0)`;
+        up.style.opacity = Math.max(0, 1 - t * 4); up.style.pointerEvents = t > 0.2 ? "none" : "";
+        if (sheet.inert !== shut) { sheet.inert = shut; page.classList.toggle("open", !shut); up.setAttribute("aria-expanded", !shut); }
+    }
+    function go(y) { page.scrollTo({ top: y, behavior: still.matches ? "auto" : "smooth" }); }
+    function centre(x, glide) { view.scrollTo({ left: x * map.offsetWidth - view.clientWidth / 2, behavior: glide && !still.matches ? "smooth" : "auto" }); }
+    sheet.inert = true;
+    // a scroll over the map that stops halfway is finished in its direction
+    let last = 0, way = 1, held = false, idle = 0;
+    function settle() {
+        clearTimeout(idle);
+        idle = setTimeout(() => { const y = page.scrollTop; if (!held && y > 1 && y < rise - 1) go(way > 0 ? rise : 0); }, 130);
+    }
+    page.addEventListener("scroll", () => { const y = page.scrollTop; if (y !== last) way = y - last; last = y; follow(); settle(); }, { passive: true });
+    page.addEventListener("touchstart", () => { held = true; }, { passive: true });
+    ["touchend", "touchcancel"].forEach((n) => page.addEventListener(n, () => { held = false; settle(); }, { passive: true }));
+    // the wheel over the talks: the list takes it, also from the panel's title bar
+    sheet.addEventListener("wheel", (e) => {
+        if (e.ctrlKey) return;
+        const open = page.scrollTop >= rise - 1;
+        if (open && clip.contains(e.target)) return;
+        e.preventDefault();
+        if (open) clip.scrollTop += e.deltaY * (e.deltaMode ? 30 : 1);
+    }, { passive: false });
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") return go(0);
+        const a = document.activeElement;
+        if (e.altKey || e.ctrlKey || e.metaKey || (a && a !== document.body && a !== page)) return;
+        const by = { ArrowDown: 90, ArrowUp: -90, PageDown: rise * 0.9, PageUp: -rise * 0.9, " ": (e.shiftKey ? -0.9 : 0.9) * rise, Home: -1e6, End: 1e6 }[e.key];
+        if (!by) return;
+        e.preventDefault();
+        if (page.scrollTop >= rise - 1) clip.scrollBy({ top: by, behavior: still.matches ? "auto" : "smooth" }); else if (by > 0) go(rise);
+    });
+    up.addEventListener("click", () => go(rise));
+    $(".tk-down").addEventListener("click", () => go(0));
+    view.addEventListener("click", (e) => { if (e.target.closest(".tk-pin")) return; if (page.classList.contains("open")) go(0); else if (chosen.kind !== "all") show({ kind: "all" }); });
 
     function layout() {
         if (header && !document.querySelector("#topnav-menu.open")) page.style.setProperty("--nav", header.offsetHeight + "px");
@@ -126,7 +190,10 @@ const PIN_GAP = 33; // pins closer than this many pixels are merged into one
             return Object.assign({ order, spot, pos: lonlat ? at(lonlat) : null }, t);
         });
         layout();
+        // on phones the map is wider than the screen: start at the westernmost pin (UK), with East Asia in view
+        if (pins.length) view.scrollLeft = pins[0].x * map.offsetWidth - 34;
         let w = map.clientWidth;
+        const sizes = new ResizeObserver(measure); sizes.observe(sheet); sizes.observe(view);
         new ResizeObserver(() => { if (map.clientWidth !== w) { w = map.clientWidth; layout(); } }).observe(map);
         if (header) new ResizeObserver(() => { if (!document.querySelector("#topnav-menu.open")) page.style.setProperty("--nav", header.offsetHeight + "px"); }).observe(header);
     }).catch((e) => console.error("Failed to load presentation.toml", e));
