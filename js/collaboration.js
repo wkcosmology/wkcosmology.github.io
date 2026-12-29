@@ -17,7 +17,7 @@ const REFERENCES = [
     { name: "Carlton Baugh", role: "Collaborator", at: "Durham" },
     { name: "Joop Schaye", role: "Collaborator", at: "Leiden" },
 ];
-const COLORS = ["#70a3eb", "#ebc270", "#70ebe7", "#eb8f70", "#c79be8", "#9fd68a"], PLAIN = "#a9b4c4";
+const COLORS = ["#70a3eb", "#e3a857", "#70ebe7", "#eb8f70", "#c79be8", "#9fd68a"], PLAIN = "#a9b4c4";
 const NS = "http://www.w3.org/2000/svg", page = document.querySelector("#kwnet"), $ = (s) => page.querySelector(s);
 const get = (u) => fetch(u).then((r) => (r.ok ? r.text() : ""), () => "");
 const [text, ready] = await Promise.all([get("/about/publication.toml"), get("/about/collaboration_layout.txt")]);
@@ -89,7 +89,7 @@ function node(p, r, label) {
     g.onclick = () => show(p === chosen ? null : p); g.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); g.onclick(); } };
     p.el = g; return g;
 }
-function me(svg, x, y, r) { const g = S("g", { class: "me", transform: `translate(${x} ${y})` }); g.append(S("path", { d: blob(r, 1.4), fill: "#574623", stroke: "#ebc270", "stroke-width": 2.4 }), S("path", { d: blob(r + 2, 2), fill: "none", stroke: "#ebc270", opacity: .6 }), S("text", { "text-anchor": "middle", y: 5.5 }, "Kai")); svg.append(g); }
+function me(svg, x, y, r) { const g = S("g", { class: "me", transform: `translate(${x} ${y})` }); g.append(S("path", { d: blob(r, 1.4), fill: "#574623", stroke: "#e3a857", "stroke-width": 2.4 }), S("path", { d: blob(r + 2, 2), fill: "none", stroke: "#e3a857", opacity: .6 }), S("text", { "text-anchor": "middle", y: 5.5 }, "Kai")); svg.append(g); }
 const under = (p, r, W) => { const h = wide(p.id, font(p)) / 2 + 4, dx = Math.max(h - p.x, 0) || Math.min(W - h - p.x, 0); return { "text-anchor": "middle", x: dx, y: r + font(p) * .86 }; };
 function hideClashes(list, r) { // keep the names of the people with most papers where space is short
     const few = map.clientWidth < 700, c = { x: map.clientWidth / 2, y: room / 2 }, kept = [[c.x - 20, c.y - 22, c.x + 20, c.y + 18]], first = (p) => (p.orbit ? (p.ref ? 1 : 2) : 0); [...list].sort((a, b) => first(a) - first(b)).forEach((p) => { if (few && p.orbit > 2 && !p.ref) return p.el.classList.add("quiet"); const w = wide(p.id, font(p)) / 2, b = [p.x - w, p.y + r(p), p.x + w, p.y + r(p) + font(p) * .9]; if (p.orbit && kept.some((k) => b[0] < k[2] && b[2] > k[0] && b[1] < k[3] && b[3] > k[1])) p.el.classList.add("quiet"); else kept.push(b); });

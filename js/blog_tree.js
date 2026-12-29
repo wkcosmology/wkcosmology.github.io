@@ -5,7 +5,7 @@
 // tag or category with the post wins. A post that matches nothing goes to the main branch.
 const TOPICS = [
     { name: "Haloes and clusters", colour: "#70a3eb", column: 0.72, match: ["Protocluster", "Galaxy group"] },
-    { name: "Galaxy formation", colour: "#ebc270", column: 0.5, main: true, match: ["Metallicity", "Chemical evolution", "Baryon cycle", "Paper-reading"] },
+    { name: "Galaxy formation", colour: "#e3a857", column: 0.5, main: true, match: ["Metallicity", "Chemical evolution", "Baryon cycle", "Paper-reading"] },
     { name: "Galaxy–halo connection", colour: "#b9a2f2", column: 0.29, match: ["Galaxy-halo connection", "Galaxy quenching", "Galaxy environment"] },
     { name: "Haloes and clusters", match: ["Dark matter halo"] },
     { name: "Simulations and code", colour: "#70ebe7", column: 0.93, match: ["Simulations", "Programming"] },

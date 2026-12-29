@@ -1,6 +1,6 @@
 /* Presentation page: hand-drawn world map with pins; the list of talks rises over it as you scroll, as on the Collaboration page. With js/talks_map.js. */
 @font-face { font-family: "Patrick Hand"; src: url(/image/talks/patrick-hand.woff2) format("woff2"); font-display: swap; }
-#kwtalks { --pin: #ebc270; --hand: "Patrick Hand", var(--sans-serif-font); position: relative; z-index: 1; height: calc(100vh - var(--nav, 62px)); min-height: 300px; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; outline: 0; --page: min(1040px, calc(100% - 60px)); }
+#kwtalks { --pin: #e3a857; --hand: "Patrick Hand", var(--sans-serif-font); position: relative; z-index: 1; height: calc(100vh - var(--nav, 62px)); min-height: 300px; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; outline: 0; --page: min(1040px, calc(100% - 60px)); }
 #kwtalks::-webkit-scrollbar { display: none; }
 @supports (height: 100svh) { #kwtalks { height: calc(100svh - var(--nav, 62px)); } }
 #kwtalks * { box-sizing: border-box; }
@@ -33,7 +33,7 @@
 #kwtalks .tk-pin:hover .tk-tip, #kwtalks .tk-pin:focus-visible .tk-tip { opacity: 1; }
 #kwtalks .tk-pin[aria-pressed=true] .tk-tip { opacity: 0; }
 
-#kwtalks .tk-list { position: absolute; left: 0; right: 0; bottom: 0; height: 66.667%; z-index: 5; overflow: hidden; border-top: 1.6px solid rgba(235,194,112,.6); border-radius: 18px 14px 0 0/14px 18px 0 0; background: #0e131a; box-shadow: 0 -14px 40px rgba(0,0,0,.55); transform: translateY(calc(100% + 24px)); will-change: transform; }
+#kwtalks .tk-list { position: absolute; left: 0; right: 0; bottom: 0; height: 66.667%; z-index: 5; overflow: hidden; border-top: 1.6px solid rgba(227,168,87,.6); border-radius: 18px 14px 0 0/14px 18px 0 0; background: #0e131a; box-shadow: 0 -14px 40px rgba(0,0,0,.55); transform: translateY(calc(100% + 24px)); will-change: transform; }
 #kwtalks .tk-inner { height: 100%; display: flex; flex-direction: column; }
 #kwtalks .tk-clip { flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #3a4a63 transparent; }
 #kwtalks .tk-roll { width: var(--page); min-height: calc(100% + 1px); margin: 0 auto; padding-bottom: 36px; }

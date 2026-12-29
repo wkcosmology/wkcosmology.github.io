@@ -2,10 +2,10 @@
 // Needs parse_pub_toml() from /js/publication.js, so load that file first.
 
 var SELECTED_THEME_COLOURS = {
-    "Baryon cycle": "#ebc270",
-    "Cosmic web": "#70a3eb",
-    "Morphology": "#eba970",
-    "Black holes and AGN": "#70ebe7"
+    "Baryon cycle": "#e3a857",
+    "Cosmic web": "#e3a857",
+    "Morphology": "#e3a857",
+    "Black holes and AGN": "#e3a857"
 };
 
 // The tags at the top of the page, in this order: [theme in selected.toml, name shown on the page].
@@ -42,7 +42,7 @@ function build_selected_tags(target) {
         var b = selected_el("button", "kwpub-tag");
         b.type = "button";
         b.textContent = t[1];
-        b.style.setProperty("--tag", SELECTED_THEME_COLOURS[t[0]] || "#f3ede3");
+        b.style.setProperty("--tag", SELECTED_THEME_COLOURS[t[0]] || "#e3a857");
         b.addEventListener("click", function () {
             choose(t[0]);
             history.replaceState(null, "", location.pathname + location.search + (t[0] ? "#" + slug(t[1]) : ""));

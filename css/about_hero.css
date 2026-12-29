@@ -42,7 +42,7 @@
 #kwhero .kw-text p, #kwhero .kw-text h1, #kwhero .kw-text a { margin: 0; padding: 0; border: 0; font-family: inherit; font-size: calc(var(--line)*1.04*var(--s)); line-height: 1.15; color: #f3ede3; text-align: left; }
 #kwhero .kw-text h1 { font-size: calc(2.35*var(--s)); font-weight: 600; color: #fff; }
 #kwhero .kw-text p { margin-top: calc(.75*var(--s)); }
-#kwhero .kw-text .kw-role { margin-top: calc(.45*var(--s)); font-size: calc(var(--line)*var(--s)); color: #e3c48f; }
+#kwhero .kw-text .kw-role { margin-top: calc(.45*var(--s)); font-size: calc(var(--line)*var(--s)); color: var(--color-link); }
 #kwhero .kw-text .kw-role br { display: none; }
 #kwhero .kw-text a, #kwhero .kw-intro a { color: var(--color-link); }
 
@@ -52,7 +52,7 @@
     transform: translateY(calc((1 - var(--q))*56px - var(--y))); }
 #kwhero .kw-intro p, #kwhero .kw-intro a, #kwhero .kw-intro em { font-size: var(--text-size, 17px); line-height: 1.55; }
 #kwhero .kw-intro p { margin: 0 0 .85em; padding: 0; color: #e4e6ea; text-align: left; text-shadow: 0 0 12px rgba(13,17,23,.9); }
-#kwhero .kw-intro em { color: #fff; }
+#kwhero .kw-intro em { font-style: normal; color: var(--color-link); }
 #kwhero .kw-intro .kw-foot { font-size: 14px; color: var(--color-text-muted); margin-top: 1.6em; }
 #kwhero .kw-hint { position: absolute; left: 50%; bottom: 22px; margin-left: -17px; opacity: calc(.85 - 5*var(--p)); pointer-events: none; animation: kw-bob 1.8s ease-in-out infinite; }
 @keyframes kw-bob { 50% { transform: translateY(7px); } }
