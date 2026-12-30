@@ -1,3 +1,43 @@
+// Bright and dark mode. Dark is the default; the sun / moon button in the menu switches, and the choice is remembered.
+// The bright colours are in /css/theme.css and the bright images in /image/light/ (same names as in /image/).
+const THEME_IMAGES = /^\/image\/(selected|wheel|blog)\/[^?]+\.webp/; // pictures with a bright version
+function theme_is_light() {
+    try { return localStorage.getItem("theme") === "light"; } catch (e) { return document.documentElement.classList.contains("light"); }
+}
+function theme_pictures(root) {
+    let light = document.documentElement.classList.contains("light");
+    root.querySelectorAll("img, image").forEach(function (el) {
+        let name = el.localName === "img" ? "src" : "href", now = el.getAttribute(name) || "", dark = now.replace("/image/light/", "/image/");
+        if (!THEME_IMAGES.test(dark)) return;
+        let want = light && !el.no_light ? dark.replace("/image/", "/image/light/") : dark;
+        el.classList.toggle("kw-invert", light && !!el.no_light);
+        if (want === now) return;
+        if (light) el.addEventListener("error", function () { el.no_light = true; theme_pictures(el.parentNode); }, { once: true }); // no bright version yet
+        el.setAttribute(name, want);
+    });
+}
+const theme_watch = new MutationObserver(function (list) {
+    if (list.some(function (m) { return m.addedNodes.length; })) theme_pictures(document);
+});
+function theme_apply(light) {
+    document.documentElement.classList.toggle("light", light);
+    theme_watch.disconnect();
+    if (light) theme_watch.observe(document.documentElement, { childList: true, subtree: true }); // pictures added later
+    theme_pictures(document);
+    let button = document.querySelector(".theme-switch"), text = light ? "Switch to dark mode" : "Switch to bright mode";
+    if (button) { button.title = text; button.setAttribute("aria-label", text); }
+}
+function theme_switch() {
+    let light = !document.documentElement.classList.contains("light");
+    try { localStorage.setItem("theme", light ? "light" : "dark"); } catch (e) {}
+    theme_apply(light);
+}
+if (!location.pathname.startsWith("/blog/html/")) { // the blog posts are white already
+    theme_apply(theme_is_light());
+    window.addEventListener("pageshow", function (e) { if (e.persisted) theme_apply(theme_is_light()); }); // back button
+    window.addEventListener("storage", function (e) { if (e.key === "theme") theme_apply(theme_is_light()); }); // other tabs
+}
+
 // subpages without their own tab in the menu: page file name -> tab to underline
 const NAV_PARENT = {
     cosmic_web: "research",
@@ -59,6 +99,10 @@ const TOPNAV = `
         <a href="mailto:wkcosmology@gmail.com">
             <img src="${ICON.email}" decoding="sync" alt="Email" />
         </a>
+        <button class="theme-switch" type="button" onclick="theme_switch()" aria-label="Switch to bright mode" title="Switch to bright mode">
+            <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></svg>
+            <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.4 8.4 0 0 1 9.4 4 8.4 8.4 0 1 0 20 14.6z"/></svg>
+        </button>
     </div>
 </nav>
 `;
@@ -67,6 +111,7 @@ const TOPNAV = `
 function display_topnav() {
     let topnav = document.querySelector("#topnav");
     topnav.innerHTML = TOPNAV;
+    theme_apply(document.documentElement.classList.contains("light")); // the name of the sun / moon button
 
     let file = location.href.split("/").pop().split(/[.?#]/)[0];
     if (file === "") file = "index";
