@@ -22,20 +22,26 @@ function selected_theme_name(theme) {
     return tag ? tag[1] : theme;
 }
 
+// a paper can have several themes, separated by commas: theme = "Morphology, Black holes and AGN"
+function selected_themes(entry) {
+    return String(entry.theme || "").split(",").map(function (t) { return t.trim(); }).filter(Boolean);
+}
+
+function selected_slug(name) { return name.toLowerCase().replace(/[^a-z]+/g, "-"); }
+
 function build_selected_tags(target) {
     var bar = selected_el("div", "kwpub-tags");
     bar.setAttribute("role", "group");
     bar.setAttribute("aria-label", "Show papers by topic");
     var buttons = [];
-    function slug(name) { return name.toLowerCase().replace(/[^a-z]+/g, "-"); }
     function choose(theme) {
         buttons.forEach(function (b) { b.el.setAttribute("aria-pressed", String(b.theme === theme)); });
         Array.from(target.children).forEach(function (paper) {
-            paper.hidden = theme !== null && paper.dataset.theme !== theme;
+            paper.hidden = theme !== null && paper.dataset.themes.split("|").indexOf(theme) < 0;
         });
     }
     function from_address() {
-        var b = buttons.find(function (b) { return b.theme && "#" + slug(b.name) === location.hash; });
+        var b = buttons.find(function (b) { return b.theme && "#" + selected_slug(b.name) === location.hash; });
         choose(b ? b.theme : null);
     }
     [[null, "All"]].concat(SELECTED_TAGS).forEach(function (t) {
@@ -45,12 +51,15 @@ function build_selected_tags(target) {
         b.style.setProperty("--tag", SELECTED_THEME_COLOURS[t[0]] || "#e3a857");
         b.addEventListener("click", function () {
             choose(t[0]);
-            history.replaceState(null, "", location.pathname + location.search + (t[0] ? "#" + slug(t[1]) : ""));
+            history.replaceState(null, "", location.pathname + location.search + (t[0] ? "#" + selected_slug(t[1]) : ""));
         });
         buttons.push({ theme: t[0], name: t[1], el: b });
         bar.appendChild(b);
     });
-    window.addEventListener("hashchange", from_address);
+    window.addEventListener("hashchange", function () { // a tag on a paper was chosen, or the back button
+        from_address();
+        if (bar.getBoundingClientRect().top < 0) bar.scrollIntoView();
+    });
     target.parentNode.insertBefore(bar, target);
     from_address();
 }
@@ -75,7 +84,7 @@ function selected_el(tag, class_name, html) {
 
 function build_selected_paper(entry) {
     var paper = selected_el("div", "kwpub-paper");
-    paper.dataset.theme = entry.theme || "";
+    paper.dataset.themes = selected_themes(entry).join("|");
     var top = selected_el("div", "kwpub-top");
     var url = entry.arxiv ? "https://arxiv.org/abs/" + entry.arxiv : null;
 
@@ -94,10 +103,16 @@ function build_selected_paper(entry) {
     }
 
     var head = selected_el("div", "kwpub-head");
-    if (entry.theme) {
-        var theme = selected_el("div", "kwpub-theme", selected_markup(selected_theme_name(entry.theme)));
-        theme.style.color = SELECTED_THEME_COLOURS[entry.theme] || "#d8c9a8";
-        head.appendChild(theme);
+    var themes = selected_themes(entry);
+    if (themes.length) {
+        var row = selected_el("div", "kwpub-themes");
+        themes.forEach(function (name) {
+            var known = SELECTED_TAGS.some(function (t) { return t[0] === name; });
+            var tag = selected_el(known ? "a" : "span", "kwpub-theme", selected_markup(selected_theme_name(name)));
+            if (known) { tag.href = "#" + selected_slug(selected_theme_name(name)); tag.title = "Show all papers with this tag"; }
+            row.appendChild(tag);
+        });
+        head.appendChild(row);
     }
     head.appendChild(selected_el("h2", "kwpub-title", selected_markup(entry.title || "[Title missing]")));
 

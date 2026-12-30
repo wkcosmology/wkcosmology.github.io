@@ -10,7 +10,7 @@
 #
 # Keys:
 #   theme     "Baryon cycle", "Cosmic web", "Morphology" or "Black holes and AGN"
-#             (any other name also works, in a neutral colour)
+#             or several of them, separated by commas: "Morphology, Black holes and AGN"
 #   title     paper title                                         (required)
 #   journal   journal or status, such as "Accepted, MNRAS"
 #   arxiv     arXiv number only, such as "2608.04784"
@@ -37,7 +37,7 @@ point5 = "This turns metallicity scaling relations into a quantitative probe of 
 point6 = "The gas-regulator model (Lilly et al. 2013) assumes dZ_{g}/dt = 0 and concludes that the FMR arises because galaxies stay close to equilibrium. The same model gives a mass–metallicity relation that rises with both stellar mass and cosmic time, which requires dZ_{g}/dt > 0 as a galaxy grows. **Its derivation is therefore not mathematically self-consistent.** We follow the time evolution of metallicity explicitly and find that most star-forming galaxies have not reached equilibrium, especially at low stellar mass and at z ≳ 2."
 
 [[paper]]
-theme = "Baryon cycle"
+theme = "Baryon cycle, Cosmic web"
 title = "Inflow-driven galaxy evolution II. A hierarchy in the scaling relations of star-forming galaxies"
 journal = "Accepted, MNRAS"
 arxiv = "2610.12394"
@@ -49,7 +49,7 @@ point3 = "The hierarchy also explains **three higher-dimensional relations**: th
 point4 = "All three primary relations correlate with **galaxy size**, which traces star formation efficiency through the star formation law."
 
 [[paper]]
-theme = "Baryon cycle"
+theme = "Baryon cycle, Morphology"
 title = "The origin of the galaxy size–stellar metallicity relation I. A semi-analytical perspective"
 journal = "MNRAS 545, staf2113, 2026"
 arxiv = "2510.02573"
@@ -76,7 +76,7 @@ point4 = "It is therefore too early to conclude that minor mergers drive the siz
 point5 = "Mergers reduce rotation and make galaxies more triaxial, but **even major mergers do not always destroy the disc**, contrary to the assumption in many semi-analytic models."
 
 [[paper]]
-theme = "Morphology"
+theme = "Morphology, Black holes and AGN"
 title = "Forged in Quenching: morphological transformation across star-forming and quiescent galaxies in EAGLE"
 journal = "Accepted, MNRAS"
 arxiv = "2609.16187"
@@ -91,7 +91,7 @@ point6 = "We tested **progenitor bias** by comparing quiescent galaxies just bef
 point7 = "We separated **the mass–size relation by merger history**. Star-forming and quiescent galaxies follow similar relations when they are merger-rich. When they are merger-poor, quiescent galaxies are more compact at all stellar masses, so **the size difference comes from the merger-poor population**."
 
 [[paper]]
-theme = "Cosmic web"
+theme = "Cosmic web, Baryon cycle"
 title = "Gravitational potential drives the concentration dependence of the stellar mass–halo mass relation"
 journal = "MNRAS 546, stag110, 2026"
 arxiv = "2511.20165"
@@ -103,7 +103,7 @@ point3 = "Stellar age correlates with concentration but barely with stellar mass
 point4 = "Stellar metallicity correlates with both, and its correlation with concentration remains at fixed halo mass and stellar mass. This supports **the gravitational potential** as the cause: deeper wells suppress outflows, so galaxies retain more baryons and metals."
 
 [[paper]]
-theme = "Black holes and AGN"
+theme = "Black holes and AGN, Cosmic web"
 title = "Testing galaxy formation models with the stellar mass–halo mass relations for star-forming and quiescent galaxies"
 journal = "ApJ 980, 233, 2025"
 arxiv = "2408.07743"
@@ -126,7 +126,7 @@ point2 = "For ideal NFW haloes with only 100 particles, its systematic error is 
 point3 = "The method is now used in the **SOAP** and **AHF** codes, and in the **FLAMINGO** and **COLIBRE** simulations."
 
 [[paper]]
-theme = "Baryon cycle"
+theme = "Baryon cycle, Cosmic web"
 title = "Environmental dependence of the mass–metallicity relation in cosmological hydrodynamical simulations"
 journal = "ApJ 951, 66, 2023"
 arxiv = "2305.08161"
