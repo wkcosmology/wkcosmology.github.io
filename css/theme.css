@@ -1,4 +1,4 @@
-/* Bright mode. Used only while <html> has the class "light"; js/sidebar.js sets it from the visitor's choice.
+/* Bright mode "Morning sky". Used only while <html> has the class "light"; js/sidebar.js sets it from the visitor's choice.
    Dark is the default and is described by the other style sheets. Each block below repeats the colours of one of them, in bright.
    If you change a colour in one of those files, change it here as well. */
 
@@ -15,7 +15,7 @@ html.light .theme-switch .moon { display: block; }
 html.light { color-scheme: light; }
 
 /* css/styles.css */
-html.light { --color-bg-deep: #f6f8fb; --color-bg-surface: #ffffff; --color-sidebar-link: #29241b; --color-text-main: #2f3339; --color-text-strong: #29241b; --color-text-pure: #1f1f1f; --color-text-muted: #565e6c; --color-text-muted-strong: #667085; --color-heading: #29241b; --color-heading-soft: #53431f; --color-link: #b05a07; --color-border-soft: #d6dde8; }
+html.light { --color-bg-deep: #e6f0fa; --color-bg-surface: #f9fcff; --color-sidebar-link: #12294a; --color-text-main: #24344f; --color-text-strong: #12294a; --color-text-pure: #12294a; --color-text-muted: #4a5f7d; --color-text-muted-strong: #4a5f7d; --color-heading: #12294a; --color-heading-soft: #51421e; --color-link: #a94f00; --color-border-soft: #bfd3e8; }
 html.light body { background-color: var(--color-bg-deep); color: var(--color-text-main); }
 html.light p, html.light li { color: var(--color-text-main); background-color: transparent; }
 html.light div, html.light span { background-color: transparent; }
@@ -90,88 +90,88 @@ html.light .selpub-bullets li { color: var(--color-text-main); }
 html.light .selpub-foot { border-top: 1px solid var(--color-border-soft); }
 
 /* css/about_hero.css */
-html.light #kwhero .kw-view { background: #f6f8fb; }
-html.light #kwhero .kw-soft, html.light #kwhero .kw-patch { background: linear-gradient(rgba(246,248,251,.5), rgba(246,248,251,.5)), url(/image/light/about/blur.webp) center/var(--w) var(--sh) no-repeat, url(/image/light/about/blur_web.webp) center/var(--w) var(--sh) repeat; }
-html.light #kwhero .kw-tile { background: #f6f8fb url(/image/light/about/web.webp) 100vw 0/var(--w) var(--sh) repeat; }
+html.light #kwhero .kw-view { background: #e6f0fa; }
+html.light #kwhero .kw-soft, html.light #kwhero .kw-patch { background: linear-gradient(rgba(230,240,250,.5), rgba(230,240,250,.5)), url(/image/light/about/blur.webp) center/var(--w) var(--sh) no-repeat, url(/image/light/about/blur_web.webp) center/var(--w) var(--sh) repeat; }
+html.light #kwhero .kw-tile { background: #e6f0fa url(/image/light/about/web.webp) 100vw 0/var(--w) var(--sh) repeat; }
 html.light #kwhero .kw-pic { background: url(/image/light/about/zoom.webp) 0 0/100% 100%; }
-html.light #kwhero .kw-spot:hover, html.light #kwhero .kw-spot:focus-visible { background: rgba(41,36,27,.07); box-shadow: 0 0 0 2px rgba(41,36,27,.55), 0 0 40px rgba(41,36,27,.18); outline: 0; }
-html.light #kwhero .kw-text p, html.light #kwhero .kw-text h1, html.light #kwhero .kw-text a { border: 0; color: #29241b; }
-html.light #kwhero .kw-text h1 { color: #1f1f1f; }
+html.light #kwhero .kw-spot:hover, html.light #kwhero .kw-spot:focus-visible { background: rgba(41,35,26,.07); box-shadow: 0 0 0 2px rgba(41,35,26,.55), 0 0 40px rgba(41,35,26,.18); outline: 0; }
+html.light #kwhero .kw-text p, html.light #kwhero .kw-text h1, html.light #kwhero .kw-text a { border: 0; color: #12294a; }
+html.light #kwhero .kw-text h1 { color: #12294a; }
 html.light #kwhero .kw-text .kw-role { color: var(--color-link); }
 html.light #kwhero .kw-text a, html.light #kwhero .kw-intro a { color: var(--color-link); }
-html.light #kwhero .kw-intro p { color: #25262a; text-shadow: 0 0 12px rgba(246,248,251,.9); }
+html.light #kwhero .kw-intro p { color: #24262a; text-shadow: 0 0 12px rgba(230,240,250,.9); }
 html.light #kwhero .kw-intro em { color: var(--color-link); }
 html.light #kwhero .kw-intro .kw-foot { color: var(--color-text-muted); }
 @media (max-aspect-ratio: 7/10) {
     html.light #kwhero .kw-tall .kw-pic { background-image: url(/image/light/about/zoom_phone.webp); }
-    html.light #kwhero .kw-soft, html.light #kwhero .kw-patch { background-image: linear-gradient(rgba(246,248,251,.5), rgba(246,248,251,.5)), url(/image/light/about/blur_phone.webp), none; }
+    html.light #kwhero .kw-soft, html.light #kwhero .kw-patch { background-image: linear-gradient(rgba(230,240,250,.5), rgba(230,240,250,.5)), url(/image/light/about/blur_phone.webp), none; }
 }
 
 /* css/research_wheel.css */
 html.light body:has(#kwwheel) .page { background: none; }
-html.light body:has(#kwwheel)::before { background: radial-gradient(circle at 50% 55%, rgba(246,248,251,.75), rgba(246,248,251,.15) 70%), url(/image/light/wheel/background.webp) center/cover; }
+html.light body:has(#kwwheel)::before { background: radial-gradient(circle at 50% 55%, rgba(230,240,250,.75), rgba(230,240,250,.15) 70%), url(/image/light/wheel/background.webp) center/cover; }
 html.light #kwwheel .petal { stroke: none; }
 html.light #kwwheel .wheel_hub { stroke: none; }
 html.light #kwwheel .kw_edge { stroke: var(--label); }
-html.light #kwwheel .kw_trace { stroke: #29241b; }
+html.light #kwwheel .kw_trace { stroke: #12294a; }
 html.light #kwwheel .kw_name { fill: var(--label); stroke: var(--label); }
-html.light #kwwheel .kw_halo { fill: none; stroke: var(--fill, #ffffff); }
-html.light #kwwheel a:is(:hover, :focus-visible) .kw_name { fill: #1f1f1f; stroke: #1f1f1f; }
+html.light #kwwheel .kw_halo { fill: none; stroke: var(--fill, #f9fcff); }
+html.light #kwwheel a:is(:hover, :focus-visible) .kw_name { fill: #12294a; stroke: #12294a; }
 html.light #kwwheel a:is(:hover, :focus-visible) :is(.petal, .wheel_hub) { stroke: none; }
 
 /* css/collaboration.css */
-html.light #kwnet { --amber: #b05a07; color: #29241b; }
+html.light #kwnet { --amber: #a94f00; color: #12294a; }
 html.light #kwnet::before { background: url(/image/light/talks/background.webp) center/cover; }
 html.light #kwnet button, html.light #kwnet input { color: inherit; }
-html.light #kwnet .pick span { color: #54627a; }
-html.light #kwnet .pick button, html.light #kwnet .nt-all { border: 1.8px solid var(--amber); background: rgba(251,232,198,.35); color: #8a4a08; }
-html.light #kwnet .pick button[aria-pressed=true] { background: var(--amber); color: #ffffff; }
-html.light #kwnet button:focus-visible, html.light #kwnet input:focus-visible { outline: 2px solid #29241b; }
+html.light #kwnet .pick span { color: #4a5f7d; }
+html.light #kwnet .pick button, html.light #kwnet .nt-all { border: 1.8px solid var(--amber); background: rgba(251,232,198,.35); color: #a94f00; }
+html.light #kwnet .pick button[aria-pressed=true] { background: var(--amber); color: #f9fcff; }
+html.light #kwnet button:focus-visible, html.light #kwnet input:focus-visible { outline: 2px solid #12294a; }
 html.light #kwnet .nt-map { scrollbar-color: #b9c4d6 transparent; }
-html.light #kwnet .nt-map text { fill: #29241b; stroke: #f6f8fb; }
+html.light #kwnet .nt-map text { fill: #12294a; stroke: #e6f0fa; }
 html.light #kwnet .nd { outline: 0; }
 html.light #kwnet .nd .hit { fill: transparent; }
 html.light #kwnet .nd .c2 { fill: none; }
-html.light #kwnet .nd:hover text, html.light #kwnet .nd:focus-visible text, html.light #kwnet .nd.on text { fill: #8a4a08; }
+html.light #kwnet .nd:hover text, html.light #kwnet .nd:focus-visible text, html.light #kwnet .nd.on text { fill: #a94f00; }
 html.light #kwnet .nd.on .c { fill: #f0a08c!important; stroke: #7d2413!important; }
 html.light #kwnet .nd.on .c2 { stroke: #7d2413!important; }
 html.light #kwnet .ed { fill: none; }
-html.light #kwnet .hot path { fill: none; stroke: #c04a30; }
+html.light #kwnet .hot path { fill: none; stroke: #b44428; }
 html.light #kwnet .ring { fill: none; stroke: #6b93cf; }
 html.light #kwnet .me text { fill: #4a2c07; }
-html.light #kwnet .nt-list { outline: 0; border-top: 1.6px solid rgba(176,90,7,.6); background: #ffffff; box-shadow: 0 -14px 40px rgba(70,86,112,0.275); }
-html.light #kwnet .nt-up, html.light #kwnet .nt-down { border: 1.8px solid var(--amber); background: #ffffff; color: #8a4a08; }
+html.light #kwnet .nt-list { outline: 0; border-top: 1.6px solid rgba(176,90,7,.6); background: #f9fcff; box-shadow: 0 -14px 40px rgba(70,86,112,0.275); }
+html.light #kwnet .nt-up, html.light #kwnet .nt-down { border: 1.8px solid var(--amber); background: #f9fcff; color: #a94f00; }
 html.light #kwnet .nt-up::after, html.light #kwnet .nt-down::before { border: solid currentColor; border-width: 1.8px 0 0 1.8px; }
 html.light #kwnet .nt-clip { scrollbar-color: #b9c4d6 transparent; }
-html.light #kwnet h1 { border: 0; color: #29241b; }
-html.light #kwnet .nt-n { color: #54627a; }
+html.light #kwnet h1 { border: 0; color: #12294a; }
+html.light #kwnet .nt-n { color: #4a5f7d; }
 html.light #kwnet .nt-find { border: 1.4px solid #a9b7cd; background: rgba(255,255,255,.8); }
-html.light #kwnet .nt-find::placeholder { color: #54627a; }
+html.light #kwnet .nt-find::placeholder { color: #4a5f7d; }
 html.light #kwnet li { border-top: 1px solid rgba(107,147,207,.16); }
 html.light #kwnet li:first-child { border: 0; }
-html.light #kwnet li p { color: #29241b; }
-html.light #kwnet li .au, html.light #kwnet li .jo { color: #54627a; }
+html.light #kwnet li p { color: #12294a; }
+html.light #kwnet li .au, html.light #kwnet li .jo { color: #4a5f7d; }
 html.light #kwnet .au button { border: 0; background: none; color: inherit; }
-html.light #kwnet .au button:hover { color: #29241b; }
-html.light #kwnet .au .hl { color: #c04a30; }
-html.light #kwnet .au b { color: #29241b; }
-html.light #kwnet .jo a { color: #b05a07; }
+html.light #kwnet .au button:hover { color: #12294a; }
+html.light #kwnet .au .hl { color: #b44428; }
+html.light #kwnet .au b { color: #12294a; }
+html.light #kwnet .jo a { color: #a94f00; }
 html.light #kwnet .nd.ref .c { stroke: #4a2c07; }
 html.light #kwnet .nt-star path { fill: rgba(176,90,7,.6); stroke: #4a2c07; }
-html.light #kwnet .pick .nt-key { color: #2c313b; }
-html.light #kwnet .nt-head .nt-role { color: #8a4a08; }
+html.light #kwnet .pick .nt-key { color: #2b303b; }
+html.light #kwnet .nt-head .nt-role { color: #a94f00; }
 html.light #kwnet .nt-refs { border-bottom: 1px solid rgba(107,147,207,.16); }
-html.light #kwnet .nt-refs p { color: #29241b; }
-html.light #kwnet .nt-refs .nt-rt { color: #8a4a08; }
-html.light #kwnet .nt-rr { color: #54627a; }
-html.light #kwnet .nt-refs button { border: 0; background: none; color: #29241b; }
-html.light #kwnet .nt-at { color: #69758b; }
+html.light #kwnet .nt-refs p { color: #12294a; }
+html.light #kwnet .nt-refs .nt-rt { color: #a94f00; }
+html.light #kwnet .nt-rr { color: #4a5f7d; }
+html.light #kwnet .nt-refs button { border: 0; background: none; color: #12294a; }
+html.light #kwnet .nt-at { color: #4a5f7d; }
 
 /* css/talks.css */
-html.light #kwtalks { --pin: #b05a07; outline: 0; }
+html.light #kwtalks { --pin: #a94f00; outline: 0; }
 html.light #kwtalks::before { background: url(/image/light/talks/background.webp) center/cover; }
 html.light #kwtalks .tk-land { background: url(/image/light/talks/world.svg) 0 0/100% 100%; }
-html.light #kwtalks .tk-dot { background: #29241b; }
+html.light #kwtalks .tk-dot { background: #12294a; }
 html.light #kwtalks .tk-dot.on { background: #c8402a; }
 html.light #kwtalks button { border: 0; background: none; }
 html.light #kwtalks .tk-body { fill: #fbe8c6; stroke: var(--pin); }
@@ -180,62 +180,62 @@ html.light #kwtalks .tk-num { fill: #4a2c07; }
 html.light #kwtalks .tk-pin:hover, html.light #kwtalks .tk-pin:focus-visible { outline: 0; }
 html.light #kwtalks .tk-pin[aria-pressed=true] .tk-body { fill: #f0a08c; stroke: #7d2413; }
 html.light #kwtalks .tk-pin[aria-pressed=true] .tk-line { stroke: #7d2413; }
-html.light #kwtalks .tk-pin:focus-visible .tk-body { stroke: #1f1f1f; }
-html.light #kwtalks .tk-tip { background: rgba(246,248,251,.93); color: #29241b; }
-html.light #kwtalks .tk-list { border-top: 1.6px solid rgba(176,90,7,.6); background: #ffffff; box-shadow: 0 -14px 40px rgba(70,86,112,0.275); }
+html.light #kwtalks .tk-pin:focus-visible .tk-body { stroke: #12294a; }
+html.light #kwtalks .tk-tip { background: rgba(230,240,250,.93); color: #12294a; }
+html.light #kwtalks .tk-list { border-top: 1.6px solid rgba(176,90,7,.6); background: #f9fcff; box-shadow: 0 -14px 40px rgba(70,86,112,0.275); }
 html.light #kwtalks .tk-clip { scrollbar-color: #b9c4d6 transparent; }
-html.light #kwtalks .tk-up, html.light #kwtalks .tk-down { border: 1.8px solid var(--pin); background: #ffffff; color: #8a4a08; }
+html.light #kwtalks .tk-up, html.light #kwtalks .tk-down { border: 1.8px solid var(--pin); background: #f9fcff; color: #a94f00; }
 html.light #kwtalks .tk-up::after, html.light #kwtalks .tk-down::before { border: solid currentColor; border-width: 1.8px 0 0 1.8px; }
-html.light #kwtalks .tk-up:focus-visible, html.light #kwtalks .tk-down:focus-visible { outline: 2px solid #29241b; }
-html.light #kwtalks .tk-head h1 { border: 0; color: #29241b; }
-html.light #kwtalks .tk-count { color: #54627a; }
-html.light #kwtalks .tk-all { border: 1.8px solid var(--pin); background: rgba(251,232,198,.35); color: #8a4a08; }
+html.light #kwtalks .tk-up:focus-visible, html.light #kwtalks .tk-down:focus-visible { outline: 2px solid #12294a; }
+html.light #kwtalks .tk-head h1 { border: 0; color: #12294a; }
+html.light #kwtalks .tk-count { color: #4a5f7d; }
+html.light #kwtalks .tk-all { border: 1.8px solid var(--pin); background: rgba(251,232,198,.35); color: #a94f00; }
 html.light #kwtalks .tk-all:hover { background: rgba(240,211,160,.75); }
-html.light #kwtalks .tk-all:focus-visible { outline: 2px solid #29241b; }
+html.light #kwtalks .tk-all:focus-visible { outline: 2px solid #12294a; }
 html.light #kwtalks li { border-top: 1px solid rgba(107,147,207,.16); }
 html.light #kwtalks li:first-child { border-top: 0; }
-html.light #kwtalks .tk-date { color: #54627a; }
-html.light #kwtalks .tk-title { color: #29241b; }
-html.light #kwtalks .tk-where { color: #54627a; }
+html.light #kwtalks .tk-date { color: #4a5f7d; }
+html.light #kwtalks .tk-title { color: #12294a; }
+html.light #kwtalks .tk-where { color: #4a5f7d; }
 html.light #kwtalks .tk-where b { color: var(--pin); }
 html.light #kwtalks .tk-links a { color: var(--color-link); }
 
 /* css/blog_tree.css */
 html.light #kwblog::before { background: url(/image/light/blog/background.webp) center/cover; }
-html.light #kwblog h1 { border: 0; color: #29241b; }
-html.light #kwblog .bt-topics button { --c: #29241b; border: 1.6px solid var(--c); background: rgba(246,248,251,.6); color: var(--c); }
-html.light #kwblog .bt-topics button:hover { background: color-mix(in srgb, var(--c) 22%, #f6f8fb); }
-html.light #kwblog .bt-topics button:focus-visible { outline: 2px solid #29241b; }
-html.light #kwblog .bt-topics button[aria-pressed=true] { background: var(--c); color: #ffffff; }
-html.light #kwblog .bt-year { color: rgba(41,36,27,.62); }
+html.light #kwblog h1 { border: 0; color: #12294a; }
+html.light #kwblog .bt-topics button { --c: #12294a; border: 1.6px solid var(--c); background: rgba(230,240,250,.6); color: var(--c); }
+html.light #kwblog .bt-topics button:hover { background: color-mix(in srgb, var(--c) 22%, #e6f0fa); }
+html.light #kwblog .bt-topics button:focus-visible { outline: 2px solid #12294a; }
+html.light #kwblog .bt-topics button[aria-pressed=true] { background: var(--c); color: #f9fcff; }
+html.light #kwblog .bt-year { color: rgba(41,35,26,.62); }
 html.light #kwblog .bt-post a { color: inherit; }
 html.light #kwblog .bt-post a:hover, html.light #kwblog .bt-post a:focus-visible, html.light #kwblog .bt-post.on a { background: color-mix(in srgb, var(--c) 13%, transparent); outline: 0; }
 html.light #kwblog .bt-post a:focus-visible { box-shadow: 0 0 0 2px var(--c); }
-html.light #kwblog .bt-title { color: #29241b; }
-html.light #kwblog .bt-meta { color: #54627a; }
+html.light #kwblog .bt-title { color: #12294a; }
+html.light #kwblog .bt-meta { color: #4a5f7d; }
 html.light #kwblog .bt-meta b { color: var(--c); }
-html.light #kwblog .bt-text { color: #3d4857; }
+html.light #kwblog .bt-text { color: #3b4655; }
 
 /* about/publication.html */
 html.light #kwpub::before { background: url(/image/light/talks/background.webp) center/cover; }
 html.light #kwpub .kwpub-tag { color: var(--tag); background: transparent; border: 1px solid color-mix(in srgb, var(--tag) 45%, transparent); }
 html.light #kwpub .kwpub-tag:hover { background: color-mix(in srgb, var(--tag) 14%, transparent); }
-html.light #kwpub .kwpub-tag[aria-pressed="true"] { color: #f6f8fb; background: var(--tag); border-color: var(--tag); }
+html.light #kwpub .kwpub-tag[aria-pressed="true"] { color: #e6f0fa; background: var(--tag); border-color: var(--tag); }
 html.light #kwpub .kwpub-tag:focus-visible { outline: 2px solid var(--tag); }
-html.light #kwpub .kwpub-paper { background: var(--color-bg-surface, #ffffff); border: 1px solid #d6dde8; }
-html.light #kwpub .kwpub-theme { color: var(--color-link, #b05a07); border: 1px solid color-mix(in srgb, var(--color-link, #b05a07) 45%, transparent); }
-html.light #kwpub a.kwpub-theme:hover { background: color-mix(in srgb, var(--color-link, #b05a07) 14%, transparent); }
-html.light #kwpub a.kwpub-theme:focus-visible { outline: 2px solid var(--color-link, #b05a07); }
-html.light #kwpub .kwpub-venue { color: var(--color-text-muted, #565e6c); }
-html.light #kwpub .kwpub-points strong { color: var(--color-link, #b05a07); }
+html.light #kwpub .kwpub-paper { background: var(--color-bg-surface, #f9fcff); border: 1px solid #bfd3e8; }
+html.light #kwpub .kwpub-theme { color: var(--color-link, #a94f00); border: 1px solid color-mix(in srgb, var(--color-link, #a94f00) 45%, transparent); }
+html.light #kwpub a.kwpub-theme:hover { background: color-mix(in srgb, var(--color-link, #a94f00) 14%, transparent); }
+html.light #kwpub a.kwpub-theme:focus-visible { outline: 2px solid var(--color-link, #a94f00); }
+html.light #kwpub .kwpub-venue { color: var(--color-text-muted, #4a5f7d); }
+html.light #kwpub .kwpub-points strong { color: var(--color-link, #a94f00); }
 
 /* colours written into the drawings by the scripts */
-html.light :is(#kwnet, #kwblog) svg [fill="#70a3eb"] { fill: #3a70c0; }
-html.light :is(#kwnet, #kwblog) svg [stroke="#70a3eb"] { stroke: #3a70c0; }
-html.light :is(#kwnet, #kwblog) svg [fill="#e3a857"] { fill: #b05a07; }
-html.light :is(#kwnet, #kwblog) svg [stroke="#e3a857"] { stroke: #b05a07; }
-html.light :is(#kwnet, #kwblog) svg [fill="#70ebe7"] { fill: #0f7f7a; }
-html.light :is(#kwnet, #kwblog) svg [stroke="#70ebe7"] { stroke: #0f7f7a; }
+html.light :is(#kwnet, #kwblog) svg [fill="#70a3eb"] { fill: #3568b4; }
+html.light :is(#kwnet, #kwblog) svg [stroke="#70a3eb"] { stroke: #3568b4; }
+html.light :is(#kwnet, #kwblog) svg [fill="#e3a857"] { fill: #a94f00; }
+html.light :is(#kwnet, #kwblog) svg [stroke="#e3a857"] { stroke: #a94f00; }
+html.light :is(#kwnet, #kwblog) svg [fill="#70ebe7"] { fill: #0c7670; }
+html.light :is(#kwnet, #kwblog) svg [stroke="#70ebe7"] { stroke: #0c7670; }
 html.light :is(#kwnet, #kwblog) svg [fill="#eb8f70"] { fill: #c2552c; }
 html.light :is(#kwnet, #kwblog) svg [stroke="#eb8f70"] { stroke: #c2552c; }
 html.light :is(#kwnet, #kwblog) svg [fill="#c79be8"] { fill: #8a55b5; }
@@ -246,41 +246,42 @@ html.light :is(#kwnet, #kwblog) svg [fill="#a9b4c4"] { fill: #74819a; }
 html.light :is(#kwnet, #kwblog) svg [stroke="#a9b4c4"] { stroke: #74819a; }
 html.light :is(#kwnet, #kwblog) svg [fill="#c9d3e2"] { fill: #5b677c; }
 html.light :is(#kwnet, #kwblog) svg [stroke="#c9d3e2"] { stroke: #5b677c; }
-html.light :is(#kwnet, #kwblog) svg [fill="#0d1117"] { fill: #f6f8fb; }
-html.light :is(#kwnet, #kwblog) svg [stroke="#0d1117"] { stroke: #f6f8fb; }
-html.light :is(#kwnet, #kwblog) svg [fill="#0f1622"] { fill: #ffffff; }
-html.light :is(#kwnet, #kwblog) svg [stroke="#0f1622"] { stroke: #ffffff; }
+html.light :is(#kwnet, #kwblog) svg [fill="#0d1117"] { fill: #e6f0fa; }
+html.light :is(#kwnet, #kwblog) svg [stroke="#0d1117"] { stroke: #e6f0fa; }
+html.light :is(#kwnet, #kwblog) svg [fill="#0f1622"] { fill: #f9fcff; }
+html.light :is(#kwnet, #kwblog) svg [stroke="#0f1622"] { stroke: #f9fcff; }
 html.light :is(#kwnet, #kwblog) svg [fill="#574623"] { fill: #fbe8c6; }
 html.light :is(#kwnet, #kwblog) svg [stroke="#574623"] { stroke: #fbe8c6; }
-html.light :is(#kwnet, #kwblog) svg [fill="#f0917c"] { fill: #bd4a36; }
-html.light :is(#kwnet, #kwblog) svg [stroke="#f0917c"] { stroke: #bd4a36; }
+html.light :is(#kwnet, #kwblog) svg [fill="#f0917c"] { fill: #b04230; }
+html.light :is(#kwnet, #kwblog) svg [stroke="#f0917c"] { stroke: #b04230; }
 html.light :is(#kwnet, #kwblog) svg [fill="#b9a2f2"] { fill: #7355c0; }
 html.light :is(#kwnet, #kwblog) svg [stroke="#b9a2f2"] { stroke: #7355c0; }
 html.light :is(#kwnet, #kwblog) svg [fill="#8fb4ea"] { fill: #6b93cf; }
 html.light :is(#kwnet, #kwblog) svg [stroke="#8fb4ea"] { stroke: #6b93cf; }
 html.light :is(#kwnet, #kwblog) svg [fill="#fff3d6"] { fill: #4a2c07; }
 html.light :is(#kwnet, #kwblog) svg [stroke="#fff3d6"] { stroke: #4a2c07; }
-html.light :is(#kwnet, #kwblog) svg [fill="#f3ede3"] { fill: #29241b; }
-html.light :is(#kwnet, #kwblog) svg [stroke="#f3ede3"] { stroke: #29241b; }
-html.light #kwblog [style*="#70a3eb"] { --c: #3a70c0 !important; }
-html.light #kwblog [style*="#e3a857"] { --c: #b05a07 !important; }
+html.light :is(#kwnet, #kwblog) svg [fill="#f3ede3"] { fill: #12294a; }
+html.light :is(#kwnet, #kwblog) svg [stroke="#f3ede3"] { stroke: #12294a; }
+html.light #kwblog [style*="#70a3eb"] { --c: #3568b4 !important; }
+html.light #kwblog [style*="#e3a857"] { --c: #a94f00 !important; }
 html.light #kwblog [style*="#b9a2f2"] { --c: #7355c0 !important; }
-html.light #kwblog [style*="#70ebe7"] { --c: #0f7f7a !important; }
-html.light #kwblog [style*="#f0917c"] { --c: #bd4a36 !important; }
+html.light #kwblog [style*="#70ebe7"] { --c: #0c7670 !important; }
+html.light #kwblog [style*="#f0917c"] { --c: #b04230 !important; }
 
 /* what the lists above do not cover */
-html.light .topnav { border-bottom: 1px solid #dfe5ee; box-shadow: 0 2px 10px rgba(70,86,112,.1); }
+html.light .topnav { border-bottom: 1px solid #bfd3e8; box-shadow: 0 2px 10px rgba(70,86,112,.1); }
 html.light .topnav-social img { filter: none; opacity: .75; }
-html.light .theme-switch { color: #29241b; }
+html.light .theme-switch { color: #12294a; }
 html.light #kwhero .kw-patch { filter: none; }
-html.light #kwhero .kw-hint { stroke: #29241b; }
-html.light #kwwheel [aria-label="Cosmic Web"] { --fill: #dce8fa !important; --fill-hover: #c4d8f6 !important; --label: #2f66b8 !important; }
+html.light #kwhero .kw-hint { stroke: #12294a; }
+html.light #kwwheel [aria-label="Cosmic Web"] { --fill: #cddff8 !important; --fill-hover: #b3cef4 !important; --label: #2f66b8 !important; }
 html.light #kwwheel [aria-label="Baryon Cycle"] { --fill: #fbebcf !important; --fill-hover: #f5dba9 !important; --label: #a5590b !important; }
 html.light #kwwheel [aria-label="SMBH and AGN"] { --fill: #d6f0ed !important; --fill-hover: #b8e4df !important; --label: #0c7a75 !important; }
 html.light #kwwheel [aria-label="Morphology"] { --fill: #fbe0d2 !important; --fill-hover: #f6cbb3 !important; --label: #b8471f !important; }
-html.light #kwwheel [aria-label^="Galaxy Formation"] { --label: #29241b !important; }
+html.light #kwwheel [aria-label^="Galaxy Formation"] { --label: #12294a !important; }
 html.light #kwwheel { --art: .42; }
-html.light #kwpub .kwpub-tag { --tag: #b05a07 !important; }
-html.light div.research_block { background: #ffffff; border: 1px solid #d6dde8; }
+html.light #kwpub .kwpub-tag { --tag: #a94f00 !important; }
+html.light div.research_block { background: #f9fcff; border: 1px solid #bfd3e8; }
 html.light #myChart { filter: invert(1) hue-rotate(180deg); }
+html.light .research_intro img[src*="demo_baryon_cycle"] { background: #0d1117; border-radius: 10px; } /* has white labels */
 html.light .kw-invert { filter: invert(1) hue-rotate(180deg); } /* a figure that has no bright version yet */
